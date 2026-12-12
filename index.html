@@ -4157,7 +4157,7 @@
   </div>
 
   <div class="float-dock" id="floatDock">
-    <a class="fb-fab" href="https://www.facebook.com/avelle.cherry/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+    <a class="fb-fab" href="https://www.facebook.com/aev.eeychr/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.49h-2.79V24C19.62 23.1 24 18.1 24 12.07"/></svg>
     </a>
     <section class="music-box" id="musicBox">
@@ -4269,7 +4269,7 @@
       <p class="modal-desc" id="canonCheckDesc">Loại này cần Ave check trước xem đã biết / đã nghiên cứu tác phẩm đó chưa, rồi mới báo giá và nhận đơn.</p>
       <p class="modal-desc secondary" id="canonCheckDesc2">Trước khi nhắn Ave, bạn xem thử danh sách tác phẩm Ave đã xem/đọc nhé.</p>
       <a class="modal-btn secondary" id="canonWorksList" href="https://docs.google.com/document/d/1Txt22If-RwuCXS7BybmAbTE59JtdEZWkRJOHihRkANY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📚 Xem danh sách tác phẩm Ave đã xem/đọc</a>
-      <a class="modal-btn primary" id="canonCheckYes" href="https://www.facebook.com/avelle.cherry/" target="_blank" rel="noopener">Liên hệ Ave</a>
+      <a class="modal-btn primary" id="canonCheckYes" href="https://www.facebook.com/aev.eeychr/" target="_blank" rel="noopener">Liên hệ Ave</a>
       <button type="button" class="modal-btn secondary" id="canonCheckNo">Hủy</button>
     </div>
   </div>
@@ -7460,7 +7460,7 @@ function toggleFav(id) {
     });
   })();
  /* ← dán link Google Doc legit */
-  var FB_LINK = "https://www.facebook.com/avelle.cherry/"; /* ← link FB nhắn tin của bạn */
+  var FB_LINK = "https://www.facebook.com/aev.eeychr/"; /* ← link FB nhắn tin của bạn */
   var FORM_LINK = "https://forms.gle/NM4Q72Fn31GYJ5oS9"; /* ← Google Form request */
   var GOOGLE_FORM_FEEDBACK = "https://forms.gle/hn1qAVd5NvgduceGA"; /* ← dán link Google Form feedback thật */
   var PAYPAL_LINK = "https://ko-fi.com/nnmaaei"; /* ← PayPal */
@@ -8091,7 +8091,7 @@ function toggleFav(id) {
         '<div class="brief-preview" id="briefPreview"></div>' +
         '<div class="brief-actions">' +
         '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Sao chép Brief</button>' +
-        '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/avelle.cherry/" target="_blank" rel="noopener">Nhắn Facebook Ave ↗</a>' +
+        '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/aev.eeychr/" target="_blank" rel="noopener">Nhắn Facebook Ave ↗</a>' +
         '</div>' +
         '</div></div>'
       );
@@ -8136,7 +8136,7 @@ function toggleFav(id) {
       '<div class="brief-preview" id="briefPreview"></div>' +
       '<div class="brief-actions">' +
       '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Copy Brief</button>' +
-      '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/avelle.cherry/" target="_blank" rel="noopener">Message Ave on Facebook ↗</a>' +
+      '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/aev.eeychr/" target="_blank" rel="noopener">Message Ave on Facebook ↗</a>' +
       '</div>' +
       '</div></div>'
     );
@@ -9458,7 +9458,8 @@ function initEntranceFeature() {
 }
 
 /* ================================
- * 2. KUDOS / CHEER FOR MEI BUTTON
+ * 2. KUDOS / CHEER FOR AVE BUTTON
+ * Đồng bộ Firebase giống nút tim (path gốc "kudos", không phụ thuộc localStorage)
  * ================================ */
 function initKudosFeature() {
   const btn = document.getElementById('kudosBtn');
@@ -9466,30 +9467,37 @@ function initKudosFeature() {
   const countEl = document.getElementById('kudosCount');
   const milestoneEl = document.getElementById('kudosMilestone');
 
-  let count = 0;
-  let globalCount = null;
+  /* personalClicks: chỉ để mốc milestone trên từng máy; số hiển thị = globalCount từ Firebase */
+  let personalClicks = 0;
+  let globalCount = 0;
+  let bound = false;
   try {
-    count = parseInt(localStorage.getItem(KUDOS_KEY) || '0', 10) || 0;
+    personalClicks = parseInt(localStorage.getItem(KUDOS_KEY) || '0', 10) || 0;
   } catch {
-    count = 0;
+    personalClicks = 0;
   }
 
   let milestoneTimer = null;
 
+  function displayCount() {
+    return Math.max(0, Math.floor(globalCount || 0));
+  }
+
   function renderKudosText() {
     const lang = getLang();
+    const n = displayCount();
     if (labelEl) {
       labelEl.textContent = lang === 'en' ? 'Cheer for Ave' : 'Tiếp sức cho Ave';
     }
     if (countEl) {
-      countEl.textContent = String(globalCount === null ? count : globalCount);
+      countEl.textContent = String(n);
     }
     if (btn) {
       btn.setAttribute(
         'aria-label',
         lang === 'en'
-          ? `Cheer for Ave (${count} cheers)`
-          : `Tiếp sức cho Ave (${count} lượt)`
+          ? `Cheer for Ave (${n} cheers)`
+          : `Tiếp sức cho Ave (${n} lượt)`
       );
     }
   }
@@ -9514,25 +9522,12 @@ function initKudosFeature() {
   }
 
   function triggerKudos() {
-    count += 1;
+    /* Optimistic UI: +1 ngay, Firebase sẽ chốt số chuẩn */
+    globalCount = displayCount() + 1;
+    personalClicks += 1;
     try {
-      localStorage.setItem(KUDOS_KEY, String(count));
+      localStorage.setItem(KUDOS_KEY, String(personalClicks));
     } catch {}
-
-    if (window.meiRtdb) {
-      try {
-        const transaction = window.meiRtdb.ref('stats/kudos')
-          .transaction((cur) => (typeof cur === 'number' && Number.isFinite(cur) ? cur : 0) + 1);
-        if (transaction && typeof transaction.catch === 'function') {
-          transaction.catch((error) => {
-            console.warn('Kudos write failed; this browser count is saved locally:', error && (error.code || error.message));
-          });
-        }
-      } catch (error) {
-        console.warn('Kudos write unavailable; this browser count is saved locally:', error && error.message);
-      }
-    }
-
     renderKudosText();
     playSound('pop');
 
@@ -9544,7 +9539,7 @@ function initKudosFeature() {
     }
 
     const lang = getLang();
-    const msg = getKudosMilestone(count, lang);
+    const msg = getKudosMilestone(personalClicks, lang);
     if (msg) {
       if (milestoneEl) {
         milestoneEl.textContent = msg;
@@ -9555,24 +9550,71 @@ function initKudosFeature() {
       const b = getBridge();
       if (typeof b.showToast === 'function') b.showToast(msg);
     }
+
+    if (!window.meiRtdb) {
+      console.warn('Kudos: Firebase chưa sẵn sàng, số chỉ lưu tạm trên máy này');
+      return;
+    }
+    try {
+      /* Path gốc "kudos" — cùng cấp với "likes" để dùng chung rules */
+      const ref = window.meiRtdb.ref('kudos');
+      ref.transaction(function (cur) {
+        var base = (typeof cur === 'number' && Number.isFinite(cur)) ? cur : 0;
+        return base + 1;
+      }).then(function (res) {
+        if (res && res.snapshot && res.snapshot.val() != null) {
+          globalCount = Math.max(0, Math.floor(res.snapshot.val()));
+          renderKudosText();
+        }
+      }).catch(function (error) {
+        console.warn('Kudos write failed:', error && (error.code || error.message));
+      });
+    } catch (error) {
+      console.warn('Kudos write unavailable:', error && error.message);
+    }
   }
 
-  renderKudosText();
-  if (window.meiRtdb) {
+  function bindFirebase() {
+    if (bound || !window.meiRtdb) return false;
+    bound = true;
     try {
-      const kudosRef = window.meiRtdb.ref('stats/kudos');
-      kudosRef.on('value', (snapshot) => {
+      const kudosRef = window.meiRtdb.ref('kudos');
+      kudosRef.on('value', function (snapshot) {
         const value = snapshot.val();
         if (typeof value === 'number' && Number.isFinite(value)) {
           globalCount = Math.max(0, Math.floor(value));
           renderKudosText();
         }
-      }, (error) => {
-        console.warn('Kudos live sync failed; using this browser count:', error && (error.code || error.message));
+      }, function (error) {
+        console.warn('Kudos live sync failed:', error && (error.code || error.message));
       });
+
+      /* Một lần: nếu path cũ stats/kudos có số mà kudos gốc chưa có → chuyển qua */
+      try {
+        window.meiRtdb.ref('stats/kudos').once('value', function (snap) {
+          var oldVal = snap.val();
+          if (typeof oldVal !== 'number' || !Number.isFinite(oldVal) || oldVal <= 0) return;
+          window.meiRtdb.ref('kudos').transaction(function (cur) {
+            if (typeof cur === 'number' && Number.isFinite(cur) && cur >= oldVal) return cur;
+            if (cur === null || cur === undefined || cur === 0) return oldVal;
+            return cur;
+          }).catch(function () {});
+        });
+      } catch (e) {}
     } catch (error) {
-      console.warn('Kudos live sync unavailable; using this browser count:', error && error.message);
+      bound = false;
+      console.warn('Kudos bind failed:', error && error.message);
     }
+    return true;
+  }
+
+  renderKudosText();
+  if (!bindFirebase()) {
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      if (bindFirebase() || tries > 25) clearInterval(timer);
+    }, 200);
   }
   if (btn) {
     btn.addEventListener('click', triggerKudos);
