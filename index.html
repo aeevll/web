@@ -1447,6 +1447,15 @@
     }
     .comm-block p { margin: 0 0 10px; color: #4b4c4e; font-size: 13.5px; line-height: 1.7; }
     .comm-block p:last-child { margin-bottom: 0; }
+    .comm-req-stack { display: flex; flex-direction: column; gap: 14px; }
+    .comm-req-card {
+      padding: 16px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.45);
+    }
+    body.theme-dark .comm-req-card { background: rgba(255,255,255,0.04); }
+    .comm-req-card h3 { margin-top: 0; }
     .comm-link {
       display: inline-flex; align-items: center; gap: 6px;
       margin-top: 12px; padding: 10px 16px;
@@ -4081,8 +4090,8 @@
 <nav class="page-nav" id="pageNav">
       <button type="button" class="page-tab active" data-page="bots" id="tabBots">🤖 Nhân vật</button>
       <button type="button" class="page-tab" data-page="commands" id="tabCommands">📜 Lệnh</button>
-      <button type="button" class="page-tab" data-page="commission" id="tabCommission">✨ Commission &amp; Request</button>
-      <button type="button" class="page-tab" data-page="feedback" id="tabFeedback">💬 Q&A & Feedback</button>
+      <button type="button" class="page-tab" data-page="commission" id="tabCommission">✨ Comm, Req &amp; Feedback</button>
+      <button type="button" class="page-tab" data-page="feedback" id="tabFeedback">💬 Q&A</button>
     </nav>
 
     <div class="page-panel active" id="page-bots">
@@ -6027,10 +6036,10 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       eyebrow:"BOTS & CHARACTERS",
       footer:"Avelle's Web · AI Character · Roleplay · Open World",
       musicError:"Không thể phát nhạc",
-      tabBots:"🤖 Nhân vật", tabCommands:"📜 Lệnh", tabCommission:"✨ Commission & Request",
-      tabFeedback:"💬 Q&A & Feedback",
+      tabBots:"🤖 Nhân vật", tabCommands:"📜 Lệnh", tabCommission:"✨ Comm, Req & Feedback",
+      tabFeedback:"💬 Q&A",
       cmdTitle:"Lệnh", cmdDesc:"Chọn một lệnh để xem nội dung.",
-      comTitle:"Commission & Request", comDesc:"Commission · Request · Thanh toán",
+      comTitle:"Comm, Req & Feedback", comDesc:"Commission · Request · Feedback",
       readMore:"Xem thêm", readLess:"Thu gọn",
       meetTitle1:"Nhấn vào link Shopee để mở link Bot ✨",
       meetDesc1:"Sau khi mở link, bước tiếp theo sẽ tự động được mở khóa.",
@@ -6063,10 +6072,10 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       eyebrow:"BOTS & CHARACTERS",
       footer:"Avelle's Web · AI Character · Roleplay · Open World",
       musicError:"Cannot play music",
-      tabBots:"🤖 Bots", tabCommands:"📜 Commands", tabCommission:"✨ Commission & Request",
-      tabFeedback:"💬 Q&A & Feedback",
+      tabBots:"🤖 Bots", tabCommands:"📜 Commands", tabCommission:"✨ Comm, Req & Feedback",
+      tabFeedback:"💬 Q&A",
       cmdTitle:"Commands", cmdDesc:"Pick a command to view its content.",
-      comTitle:"Commission & Request", comDesc:"Commission · Request · Payment",
+      comTitle:"Comm, Req & Feedback", comDesc:"Commission · Request · Feedback",
       readMore:"Read more", readLess:"Show less",
       meetTitle1:"Meet the bot ✨",
       meetDesc1:"Choose a platform below to chat with this character.",
@@ -6501,9 +6510,10 @@ function toggleFav(id) {
     return null;
   }
 
-  function goToPage(pageId) {
+  function goToPage(pageId, opts) {
     var id = normalizeTabId(pageId) || pageId;
     if (!id) return;
+    opts = opts || {};
     var btn = document.querySelector('.page-tab[data-page="' + id + '"]');
     if (!btn) return;
     activePage = id;
@@ -6520,16 +6530,38 @@ function toggleFav(id) {
     if (window.__meiUpdateRandomLabel) window.__meiUpdateRandomLabel();
     if (id === "commands" && typeof renderCommands === "function") renderCommands();
     if (id === "commission") {
-      /* Mỗi lần vào tab (kể cả vào bằng link): chưa chọn mục nào, người xem tự chọn */
-      commSubTab = "";
+      /* Mỗi lần vào tab (kể cả vào bằng link): chưa chọn mục nào, người xem tự chọn
+         trừ khi URL/deep-link có sub=request hoặc gọi kèm opts.openRequest */
+      if (!(opts && opts.openRequest) && !(opts && opts.keepSub)) {
+        try {
+          var subNow = new URL(window.location.href).searchParams.get("sub");
+          if (subNow === "request" || subNow === "req" || subNow === "free") {
+            commSubTab = "request";
+          } else {
+            commSubTab = "";
+          }
+        } catch (e) {
+          commSubTab = "";
+        }
+      }
+      if (opts && opts.openRequest) commSubTab = "request";
       if (typeof renderComm === "function") renderComm();
     }
     if (id === "feedback" && typeof renderFeedback === "function") renderFeedback();
     try {
       var u = new URL(window.location.href);
-      u.searchParams.delete("sub");
-      if (id === "bots") u.searchParams.delete("tab");
-      else u.searchParams.set("tab", id);
+      /* Tab Comm & Request: URL dùng tab=request (không dùng chữ commission) */
+      if (id === "bots") {
+        u.searchParams.delete("tab");
+        u.searchParams.delete("sub");
+      } else if (id === "commission") {
+        u.searchParams.set("tab", "request");
+        if (commSubTab === "request") u.searchParams.set("sub", "request");
+        else u.searchParams.delete("sub");
+      } else {
+        u.searchParams.set("tab", id);
+        u.searchParams.delete("sub");
+      }
       window.history.replaceState({}, "", u.toString());
     } catch (e) {}
   }
@@ -6538,8 +6570,16 @@ function toggleFav(id) {
     var u = new URL(window.location.href);
     u.searchParams.delete("bot");
     var id = normalizeTabId(tabId) || tabId;
-    if (!id || id === "bots") u.searchParams.delete("tab");
-    else u.searchParams.set("tab", id);
+    if (!id || id === "bots") {
+      u.searchParams.delete("tab");
+      u.searchParams.delete("sub");
+    } else if (id === "commission") {
+      u.searchParams.set("tab", "request");
+      u.searchParams.delete("sub");
+    } else {
+      u.searchParams.set("tab", id);
+      u.searchParams.delete("sub");
+    }
     return u.toString().split("#")[0];
   }
 
@@ -7051,11 +7091,11 @@ function toggleFav(id) {
     }
   }
   function jumpToReportBot() {
-    goToPage("feedback");
+    goToPage("commission", { openRequest: true });
     setTimeout(function () {
-      var box = document.getElementById("fbFormBox");
+      var box = document.getElementById("fbFormBox") || document.getElementById("commFeedbackBlock");
       if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 120);
+    }, 160);
   }
   function closeMeetModal() {
     meetModal.classList.remove("show");
@@ -7631,18 +7671,7 @@ function toggleFav(id) {
       '<div class="faq-list">' + faqHtml + "</div>" +
       '<p class="faq-note">' + (vi
         ? "(Ave sẽ bổ sung thêm câu hỏi khi cần nhé)"
-        : "(More questions may be added later)") + "</p>" +
-      '<div class="fb-form" id="fbFormBox" style="text-align:center;margin-top:20px">' +
-      "<h3 style=\"text-align:center\">" + (vi ? "Gửi góp ý cho Ave" : "Send feedback to Ave") + "</h3>" +
-      '<p class="fb-form-note" style="text-align:center">' + (vi
-        ? "Có thể gửi qua Google Form hoặc nhắn trực tiếp Facebook nhé 💕"
-        : "You can use the Google Form or message Ave on Facebook 💕") + "</p>" +
-      '<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">' +
-      '<a class="comm-link" href="' + GOOGLE_FORM_FEEDBACK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">' +
-      (vi ? "📋 Google Form" : "📋 Google Form") + "</a>" +
-      '<a class="comm-link secondary" href="' + FB_LINK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">' +
-      (vi ? "💬 Facebook" : "💬 Facebook") + "</a>" +
-      "</div></div>";
+        : "(More questions may be added later)") + "</p>";
 
     el.querySelectorAll("[data-jump-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -7770,15 +7799,17 @@ function toggleFav(id) {
         '<a class="comm-link secondary" href="#" data-open-legit="1" role="button">✅ Legit</a>';
 
       request =
-        '<h3>📝 Request (Miễn phí)</h3>' +
-        '<p>Đây là nơi bạn gửi gắm những ý tưởng nhẹ nhàng, yêu cầu làm các mẫu Bot cơ bản, hoặc đề xuất chỉnh sửa một vài chi tiết nhỏ từ bot cũ! ☘️</p>' +
+        '<div id="commFeedbackBlock">' +
+        '<h3>📝 Req (Miễn phí) + Feedback</h3>' +
+        '<p>Gửi ý tưởng bot cộng đồng, chỉnh nhẹ bot cũ, hoặc góp ý để Ave cải thiện web &amp; bot. Form ngắn gọn là được ☘️</p>' +
         '<ul>' +
-        '<li>Không cần viết quá dài, chỉ cần gạch đầu dòng rõ các ý cốt lõi.</li>' +
-        '<li>Làm vì đam mê nên không cam kết Deadline.</li>' +
-        '<li>Ave sẽ cố gắng làm <strong>100% form Request</strong> gửi về.</li>' +
-        '<li>Bot sẽ được Ave đăng công khai để cộng đồng cùng được trải nghiệm chung.</li>' +
+        '<li><strong>Request:</strong> ý tưởng nhẹ / mẫu bot cơ bản / chỉnh vài chi tiết — làm vì đam mê, không cam kết Deadline; Ave cố gắng xử lý form gửi về và đăng công khai cho cả cộng đồng.</li>' +
+        '<li><strong>Feedback:</strong> góp ý thật lòng về bot, web và trải nghiệm.</li>' +
         '</ul>' +
-        '<a class="comm-link secondary" href="' + FORM_LINK + '" target="_blank" rel="noopener">📋 Mở Google Form</a>';
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">' +
+        '<a class="comm-link" href="' + FORM_LINK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">📋 Request</a>' +
+        '<a class="comm-link secondary" href="' + GOOGLE_FORM_FEEDBACK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">💬 Feedback</a>' +
+        '</div></div>';
 
       payment =
         '<h3>💳 Thanh toán &amp; Hỗ trợ / Tips</h3>' +
@@ -7875,15 +7906,17 @@ function toggleFav(id) {
         '<a class="comm-link secondary" href="#" data-open-legit="1" role="button">✅ Legit</a>';
 
       request =
-        '<h3>📝 Request (Free)</h3>' +
-        '<p>This is where you can share lighter ideas, ask for basic Bot samples, or suggest small tweaks to an older bot! ☘️</p>' +
+        '<div id="commFeedbackBlock">' +
+        '<h3>📝 Req (Free) + Feedback</h3>' +
+        '<p>Share community bot ideas, small tweaks to older bots, or notes to help Ave improve the site &amp; characters. Short forms are fine ☘️</p>' +
         '<ul>' +
-        '<li>No need to write too much - just bullet the core ideas clearly.</li>' +
-        '<li>Done out of passion, so there is no Deadline commitment.</li>' +
-        '<li>I will do my best to fulfill <strong>100% of submitted Request forms</strong>.</li>' +
-        '<li>The bot will be posted publicly so the whole community can enjoy it together.</li>' +
+        '<li><strong>Request:</strong> light ideas / basic samples / small edits — passion projects with no Deadline; Ave tries to handle submitted forms and post them publicly for everyone.</li>' +
+        '<li><strong>Feedback:</strong> honest thoughts about the bots, the site, and the overall experience.</li>' +
         '</ul>' +
-        '<a class="comm-link secondary" href="' + FORM_LINK + '" target="_blank" rel="noopener">📋 Open Google Form</a>';
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">' +
+        '<a class="comm-link" href="' + FORM_LINK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">📋 Request</a>' +
+        '<a class="comm-link secondary" href="' + GOOGLE_FORM_FEEDBACK + '" target="_blank" rel="noopener" onclick="playClick(\'pop\')">💬 Feedback</a>' +
+        '</div></div>';
 
       payment =
         '<h3>💳 Payment &amp; Support / Tips</h3>' +
@@ -7918,8 +7951,8 @@ function toggleFav(id) {
       '<button type="button" class="comm-sub-btn' + (commSubTab === "request" ? " active" : "") + '" id="commSubBtnFree" role="tab" aria-selected="' + (commSubTab === "request" ? "true" : "false") + '" data-comm-sub="request">' +
       '<span class="comm-sub-icon" aria-hidden="true">🍀</span>' +
       '<span class="comm-sub-text">' +
-      '<span class="comm-sub-title">' + (vi ? "Request (Miễn phí)" : "Request (Free)") + "</span>" +
-      '<span class="comm-sub-desc">' + (vi ? "Gửi ý tưởng cộng đồng qua Form" : "Community ideas via Google Form") + "</span>" +
+      '<span class="comm-sub-title">' + (vi ? "Req (Miễn phí) + Feedback" : "Req (Free) + Feedback") + "</span>" +
+      '<span class="comm-sub-desc">' + (vi ? "Ý tưởng cộng đồng &amp; góp ý qua Form" : "Community ideas &amp; feedback via Form") + "</span>" +
       "</span>" +
       '<span class="comm-sub-arrow" aria-hidden="true">→</span>' +
       "</button>" +
@@ -7936,7 +7969,7 @@ function toggleFav(id) {
 
     var reqPanel =
       '<div class="comm-sub-panel' + (commSubTab === "request" ? " active" : "") + '" id="commSubPanelFree" role="tabpanel" data-comm-subpanel="request"' + (commSubTab === "request" ? "" : " hidden") + ">" +
-      '<div class="comm-block" id="commRequestBlock">' + request + "</div>" +
+      '<div class="comm-block">' + request + "</div>" +
       "</div>";
 
     el.innerHTML = subNav + commPanel + reqPanel;
@@ -7957,6 +7990,13 @@ function toggleFav(id) {
         pn.classList.toggle("active", active);
         pn.hidden = !active;
       });
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set("tab", "request");
+        if (commSubTab === "request") u.searchParams.set("sub", "request");
+        else u.searchParams.delete("sub");
+        window.history.replaceState({}, "", u.toString());
+      } catch (e) {}
     }
 
     el.querySelectorAll("[data-comm-sub]").forEach(function (btn) {
