@@ -7851,7 +7851,7 @@ function toggleFav(id) {
           '<h4>📋 Quy trình đặt Commission</h4>' +
           '<ol style="padding-left:1.2em;line-height:1.75">' +
           '<li><strong>Nhắn Ave</strong> để hỏi xem hiện có nhận đơn không.</li>' +
-          '<li><strong>Viết brief</strong> (dùng bảng Ước tính giá &amp; Soạn Brief trên web cũng được).</li>' +
+          '<li><strong>Viết mong muốn về bot</strong> — plot, tính cách, độ dài, nền tảng, chi tiết bạn quan tâm… càng rõ Ave build càng sát ý.</li>' +
           '<li><strong>Ave hỏi thêm</strong> nếu cần làm rõ ý tưởng, vibe hoặc chi tiết.</li>' +
           '<li><strong>Ave viết theo từng phần</strong> và cho bạn xem trước — bạn chốt phần đó rồi mới viết tiếp.</li>' +
           '<li>Khi bạn <strong>chốt hết</strong>, Ave gửi <strong>link bot</strong> và <strong>mã giao dịch</strong>.</li>' +
@@ -7958,7 +7958,7 @@ function toggleFav(id) {
           '<h4>📋 Commission process</h4>' +
           '<ol style="padding-left:1.2em;line-height:1.75">' +
           '<li><strong>Message Ave</strong> to check if commissions are open.</li>' +
-          '<li><strong>Write a brief</strong> (you can use the Price estimate &amp; Brief box on this page).</li>' +
+          '<li><strong>Share what you want for the bot</strong> — plot, personality, length, platform, and any details that matter. The clearer it is, the closer Ave can build to your vision.</li>' +
           '<li><strong>Ave may ask more questions</strong> to clarify the idea, vibe, or details.</li>' +
           '<li><strong>Ave writes section by section</strong> and shows you each part — you confirm it before Ave continues.</li>' +
           '<li>Once everything is <strong>confirmed</strong>, Ave sends the <strong>bot link</strong> and <strong>payment details</strong>.</li>' +
@@ -7999,9 +7999,7 @@ function toggleFav(id) {
         ? "Thời gian trả đơn cam kết 3-7 ngày"
         : "Committed turnaround: 3-7 days") + "</div>" +
       "</div>" +
-      '<div class="comm-status-actions">' +
-      '<button type="button" class="comm-jump-btn primary" data-comm-jump="#briefBuilder">' + (vi ? "💰 Soạn Brief ngay ↓" : "💰 Estimate & Brief ↓") + "</button>" +
-      "</div></div>";
+      "</div>";
 
     var subNav =
       '<div class="comm-sub-nav" id="commSubNav" role="tablist" aria-label="' + (vi ? "Chọn Commission hoặc Request" : "Choose Commission or Request") + '">' +
@@ -8023,12 +8021,10 @@ function toggleFav(id) {
       "</button>" +
       "</div>";
 
-    var brief = buildBriefBuilderHtml(vi);
     var commPanel =
       '<div class="comm-sub-panel' + (commSubTab === "commission" ? " active" : "") + '" id="commSubPanelPaid" role="tabpanel" data-comm-subpanel="commission"' + (commSubTab === "commission" ? "" : " hidden") + ">" +
       statusBanner +
       '<div class="comm-block">' + head + commTabs(tabs) + '<div class="comm-legit">' + legit + "</div></div>" +
-      brief +
       '<div class="comm-block">' + payment + "</div>" +
       "</div>";
 
