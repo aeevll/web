@@ -1075,8 +1075,19 @@
       scroll-behavior: smooth;
     }
     .bot-info-box { width: min(560px, 100%); }
+    .bot-info-header {
+      display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin: 0 0 12px;
+    }
+    .bot-info-header-left {
+      min-width: 0; flex: 1 1 auto;
+    }
+    .bot-info-header-left .modal-title {
+      margin: 0 0 8px;
+      padding-right: 4px;
+    }
     .bot-info-type {
-      display: inline-flex; align-items: center; margin: 0 0 12px; padding: 5px 10px;
+      display: inline-flex; align-items: center; margin: 0; padding: 5px 10px;
       border-radius: 999px; background: rgba(213,145,154,0.14); color: #efb6bd;
       font-size: 9px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
     }
@@ -1089,7 +1100,18 @@
       -webkit-overflow-scrolling: touch;
     }
     .bot-info-hook a { color: #efb6bd; text-decoration: underline; text-underline-offset: 2px; }
-    .bot-info-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bot-info-actions { display: flex; flex-direction: column; gap: 12px; }
+    .bot-info-main-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bot-info-links {
+      display: flex; flex-direction: column; gap: 8px;
+      align-items: flex-end; flex: 0 0 auto;
+      margin: 0;
+    }
+    .bot-info-links .meet-link-chip { margin: 0; white-space: nowrap; }
+    @media (max-width: 420px) {
+      .bot-info-header { flex-direction: column; align-items: stretch; }
+      .bot-info-links { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; }
+    }
     .bot-info-actions .btn-action {
       min-height: 44px; display: flex; align-items: center; justify-content: center;
       padding: 10px 8px; font-size: 11px;
@@ -4244,8 +4266,13 @@
     <div class="modal-box bot-info-box" role="dialog" aria-modal="true" aria-labelledby="botInfoTitle">
       <button type="button" class="modal-close" id="botInfoClose" aria-label="Close">&times;</button>
       <div class="modal-step-label" id="botInfoEyebrow">BOT FILE</div>
-      <h3 class="modal-title" id="botInfoTitle"></h3>
-      <div class="bot-info-type" id="botInfoType"></div>
+      <div class="bot-info-header">
+        <div class="bot-info-header-left">
+          <h3 class="modal-title" id="botInfoTitle"></h3>
+          <div class="bot-info-type" id="botInfoType"></div>
+        </div>
+        <div class="bot-info-links" id="botInfoTopLinks"></div>
+      </div>
       <div class="bot-info-hook" id="botInfoHook"></div>
       <div class="bot-info-actions" id="botInfoActions"></div>
     </div>
@@ -4268,7 +4295,7 @@
       <h3 class="modal-title" id="canonCheckTitle">Từ tác phẩm có sẵn</h3>
       <p class="modal-desc" id="canonCheckDesc">Loại này cần Ave check trước xem đã biết / đã nghiên cứu tác phẩm đó chưa, rồi mới báo giá và nhận đơn.</p>
       <p class="modal-desc secondary" id="canonCheckDesc2">Trước khi nhắn Ave, bạn xem thử danh sách tác phẩm Ave đã xem/đọc nhé.</p>
-      <a class="modal-btn secondary" id="canonWorksList" href="https://docs.google.com/document/d/1Txt22If-RwuCXS7BybmAbTE59JtdEZWkRJOHihRkANY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📚 Xem danh sách tác phẩm Ave đã xem/đọc</a>
+      <a class="modal-btn secondary" id="canonWorksList" href="https://docs.google.com/document/d/1cU8IEwHouvI_RomavPUVZpeiokWG_rpT3KwkNgUxmJw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">📚 Xem danh sách tác phẩm Ave đã xem/đọc</a>
       <a class="modal-btn primary" id="canonCheckYes" href="https://www.facebook.com/aev.eeychr/" target="_blank" rel="noopener">Liên hệ Ave</a>
       <button type="button" class="modal-btn secondary" id="canonCheckNo">Hủy</button>
     </div>
@@ -4813,8 +4840,8 @@ Hắn nghiêng đầu, nhìn em/cậu lâu hơn bình thường một nhịp, c�
       tags: ["Vietnam", "BG/BL", "HCM", "Criminal", "Police", "Modern", "Slow-burn", "Dark Romance", "Obsession", "Possessiveness", "Stalker", "Dirty-talk", "NSFW/R21"],
       platforms: [
         { label: "TpChar (BG/Credit)", url: "https://tpchar.4uai.tech/creator/cmu5zymp901nei59fwdmc22a6" },
-        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/11e6gNv8Z33c1xtTpk-4KuS1d_AL7HBwt" },
-        { label: "GGAI (BL)", url: "https://aistudio.google.com/app/prompts/1cY_fTNXKnY9XEvmbZNJkYXBDJl8fQx49" },
+        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/1Tz9CuUY0N6GwLNK3xSsktJpkrG6PFfPk" },
+        { label: "GGAI (BL)", url: "https://aistudio.google.com/app/prompts/1uCkmWihRHrBJqhcXNmcTeCf9zPn_1Ts5" },
       ]
     },
 
@@ -4893,8 +4920,8 @@ He tilts his head and holds the look a beat longer than a look should last, long
       rentryLink: "https://docs.google.com/document/d/1UzsW5VLWN-7mdges5sJtR45gdM18YPinAcZWyy74Ci8/edit?usp=sharing",
       tags: ["USA", "BG/BL", "LA", "Criminal", "Police", "Modern", "Slow-burn", "Dark Romance", "Obsession", "Possessiveness", "Stalker", "Dirty-talk", "NSFW/R21"],
       platforms: [
-        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/1DwzUA4mKcAj22ByS8dIIyNJo7AwiRu10" },
-        { label: "GGAI (BL)", url: "https://aistudio.google.com/app/prompts/1UE9JmXWxKir_yJ18YTGvcTnXa1j4zMuO" },
+        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/1JZc4dCgVCw4D8nKOq4XTiiC2tDJB5QSd" },
+        { label: "GGAI (BL)", url: "https://aistudio.google.com/app/prompts/1jfUTR-W22gc4N_v0ytG8wD7Dz72H78pI" },
         { label: "ClankWorld (BG/BL)", url: "https://www.clank.world/@c/ronan_valee" },
         { label: "Janitor (BG/BL)", url: "https://janitorai.com/characters/57ad09be-d6fc-4d09-80ed-109da94c560e_character-ronan-vale" },
       ]
@@ -4967,7 +4994,7 @@ Và lần đầu tiên trong đời, có một người hắn không đoán trư
       tags: ["Japan", "BG", "Kyoto", "Boyfriend", "Modern", "Slow-burn", "Possessive", "Jealous", "Romance", "Mind-Reading", "University", "NSFW/R21"],
       platforms: [
         { label: "TpChar (BG/Credit)", url: "https://tpchar.4uai.tech/creator/cmu5zymp901nei59fwdmc22a6" },
-        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/1pxlYiiwWPUHKN5G_ViHSEHM3mDxIhZMR" },
+        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/1YSowMVERIH6ZsGMxZreyHVXhzRgzmoyA" },
       ]
     },
 
@@ -5048,7 +5075,7 @@ Only Elias knew the quiet exhaustion hidden behind his ever-present, perfectly c
       rentryLink: "https://docs.google.com/document/d/1oVLMFKxeBWSCrhIRcH63fN8CeJM9eYrF_4tEdD6ENAA/edit?usp=sharing",
       tags: ["Japan", "BG", "Kyoto", "Boyfriend", "Modern", "Slow-burn", "Possessive", "Jealous", "Romance", "Mind-Reading", "University", "NSFW/R21"],
       platforms: [
-        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/1vZG_SmkzlaDL2cdu5hELHmynPgbLgEmM" },
+        { label: "GGAI (BG)", url: "https://aistudio.google.com/app/prompts/1A9LDVQovF3y7BDMxcKIbkOrQ5PcJdtLf" },
         { label: "ClankWorld (BG)", url: "https://www.clank.world/@c/renelias" },
         { label: "Janitor (BG)", url: "https://janitorai.com/characters/b87efaad-7550-4b96-8742-8f05176afc76_character-ren-elias-%E3%82%8C%E3%82%93-%E3%81%88%E3%82%89%E3%81%84%E3%81%82%E3%81%99" },
       ]
@@ -6530,13 +6557,14 @@ function toggleFav(id) {
     if (window.__meiUpdateRandomLabel) window.__meiUpdateRandomLabel();
     if (id === "commands" && typeof renderCommands === "function") renderCommands();
     if (id === "commission") {
-      /* Mỗi lần vào tab (kể cả vào bằng link): chưa chọn mục nào, người xem tự chọn
-         trừ khi URL/deep-link có sub=request hoặc gọi kèm opts.openRequest */
-      if (!(opts && opts.openRequest) && !(opts && opts.keepSub)) {
+      /* Mỗi lần vào tab: chưa chọn mục, trừ khi deep-link / opts mở sẵn Commission hoặc Request */
+      if (!(opts && (opts.openRequest || opts.openCommission)) && !(opts && opts.keepSub)) {
         try {
           var subNow = new URL(window.location.href).searchParams.get("sub");
           if (subNow === "request" || subNow === "req" || subNow === "free") {
             commSubTab = "request";
+          } else if (subNow === "commission" || subNow === "comm" || subNow === "paid") {
+            commSubTab = "commission";
           } else {
             commSubTab = "";
           }
@@ -6545,6 +6573,7 @@ function toggleFav(id) {
         }
       }
       if (opts && opts.openRequest) commSubTab = "request";
+      if (opts && opts.openCommission) commSubTab = "commission";
       if (typeof renderComm === "function") renderComm();
     }
     if (id === "feedback" && typeof renderFeedback === "function") renderFeedback();
@@ -6557,6 +6586,7 @@ function toggleFav(id) {
       } else if (id === "commission") {
         u.searchParams.set("tab", "request");
         if (commSubTab === "request") u.searchParams.set("sub", "request");
+        else if (commSubTab === "commission") u.searchParams.set("sub", "commission");
         else u.searchParams.delete("sub");
       } else {
         u.searchParams.set("tab", id);
@@ -6898,12 +6928,24 @@ function toggleFav(id) {
     document.getElementById("botInfoEyebrow").textContent = lang === "vi" ? "HỒ SƠ NHÂN VẬT" : "CHARACTER FILE";
     document.getElementById("botInfoTitle").textContent = bot.name || bot.id;
     document.getElementById("botInfoType").textContent = bot.type || "BOT";
+    var topLinks = document.getElementById("botInfoTopLinks");
+    if (topLinks) {
+      topLinks.innerHTML =
+        '<button type="button" class="meet-link-chip" data-info-go-comm>' +
+          (lang === "vi" ? "💼 Commission" : "💼 Commission") +
+        "</button>" +
+        '<button type="button" class="meet-link-chip" data-info-go-feedback>' +
+          (lang === "vi" ? "🛠️ Feedback / Góp ý" : "🛠️ Feedback") +
+        "</button>";
+    }
     document.getElementById("botInfoHook").innerHTML = formatHookHtml(bot.longHook || bot.hook || "");
     document.getElementById("botInfoActions").innerHTML =
+      '<div class="bot-info-main-actions">' +
       (hasPlot
         ? '<a class="btn-action btn-plot" href="' + escapeHtml(bot.rentryLink) + '" target="_blank" rel="noopener">' + t.plot + "</a>"
         : '<button type="button" class="btn-action btn-plot btn-info-plot-missing" data-info-no-plot="' + escapeHtml(plotMissingMsg) + '">' + t.plot + "</button>") +
-      '<button type="button" class="btn-action btn-chat' + (lockKind ? " remake" : "") + '" data-info-meet>' + (lockCopy ? (lockCopy.chat || t.chat) : t.chat) + "</button>";
+      '<button type="button" class="btn-action btn-chat' + (lockKind ? " remake" : "") + '" data-info-meet>' + (lockCopy ? (lockCopy.chat || t.chat) : t.chat) + "</button>" +
+      "</div>";
     botInfoModal.classList.add("show");
   }
 
@@ -6933,6 +6975,25 @@ function toggleFav(id) {
       var bot = currentInfoBot;
       closeBotInfoModal();
       openMeetModal(bot);
+      return;
+    }
+    var goComm = e.target.closest("[data-info-go-comm]");
+    if (goComm) {
+      if (window.playClick) window.playClick("soft");
+      closeBotInfoModal();
+      goToPage("commission", { openCommission: true });
+      setTimeout(function () {
+        var panel = document.getElementById("commSubPanelPaid") || document.getElementById("commSubNav");
+        if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 160);
+      return;
+    }
+    var goFb = e.target.closest("[data-info-go-feedback]");
+    if (goFb) {
+      if (window.playClick) window.playClick("soft");
+      closeBotInfoModal();
+      jumpToReportBot();
+      return;
     }
   });
   document.addEventListener("keydown", function (e) {
@@ -7078,7 +7139,11 @@ function toggleFav(id) {
       commBtn.addEventListener("click", function () {
         if (window.playClick) window.playClick("soft");
         closeMeetModal();
-        goToPage("commission");
+        goToPage("commission", { openCommission: true });
+        setTimeout(function () {
+          var panel = document.getElementById("commSubPanelPaid") || document.getElementById("commSubNav");
+          if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 160);
       });
     }
     var repBtn = document.getElementById("meetGoReport");
@@ -7724,7 +7789,7 @@ function toggleFav(id) {
         '<li>Bằng việc đặt Commission NSFW, Ave không có trách nhiệm kiểm tra tuổi của bạn. Bạn cam kết mình đã đủ 18 tuổi và tự chịu trách nhiệm khi trải nghiệm nội dung người lớn.</li>' +
         '<li>Đối với Bot từ tác phẩm có thật:' +
         '<ul>' +
-        '<li>Trước khi nhắn hỏi commission từ tác phẩm có sẵn, bạn vui lòng xem <a class="known-works-link" href="https://docs.google.com/document/d/1Txt22If-RwuCXS7BybmAbTE59JtdEZWkRJOHihRkANY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">danh sách tác phẩm Ave đã xem/đọc</a> trước nhé.</li>' +
+        '<li>Trước khi nhắn hỏi commission từ tác phẩm có sẵn, bạn vui lòng xem <a class="known-works-link" href="https://docs.google.com/document/d/1cU8IEwHouvI_RomavPUVZpeiokWG_rpT3KwkNgUxmJw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">danh sách tác phẩm Ave đã xem/đọc</a> trước nhé.</li>' +
         '<li>Ave xin phép chỉ nhận đơn những tác phẩm Ave đã biết.</li>' +
         '<li>Những tác phẩm Ave chưa biết bạn có thể đưa vào “Request”, Ave sẽ dành thời gian ra nghiên cứu.</li>' +
         '</ul></li>' +
@@ -7830,7 +7895,7 @@ function toggleFav(id) {
         '<li>By ordering NSFW content, you confirm that you are 18 or older. Ave is not responsible for verifying your age, and you take full responsibility for experiencing adult content.</li>' +
         '<li>For bots based on existing works:' +
         '<ul>' +
-        '<li>Before messaging about an existing-work commission, please check <a class="known-works-link" href="https://docs.google.com/document/d/1Txt22If-RwuCXS7BybmAbTE59JtdEZWkRJOHihRkANY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Ave’s watch/read list</a>.</li>' +
+        '<li>Before messaging about an existing-work commission, please check <a class="known-works-link" href="https://docs.google.com/document/d/1cU8IEwHouvI_RomavPUVZpeiokWG_rpT3KwkNgUxmJw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Ave’s watch/read list</a>.</li>' +
         '<li>Ave only accepts orders for works that Ave already knows.</li>' +
         '<li>For works Ave doesn’t know yet, you can submit them through “Request” and Ave will take the time to research them.</li>' +
         '</ul></li>' +
