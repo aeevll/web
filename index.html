@@ -5,13 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#281f26" />
   <title>Avelle's Web</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aeevll.github.io/web/" />
+  <meta property="og:title" content="Avelle's Web" />
+  <meta property="og:description" content="Đào hồng nét mực nên thơ, mời người ghé lại, mộng mơ trọn đời." />
+  <meta property="og:image" content="https://aeevll.github.io/web/assets/site-avatar.jpg?v=7" />
   <link rel="icon" type="image/jpeg" href="assets/site-avatar.jpg?v=7">
   <link rel="apple-touch-icon" href="assets/site-avatar.jpg?v=7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://annaweb-mei-default-rtdb.firebaseio.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #433b3a;
@@ -176,8 +181,12 @@
     .hero-split .brand { text-align: left; margin: 6px 0 8px; }
     .hero-split .tagline { text-align: left; margin-bottom: 10px; }
     .hero-desc {
-      font-size: 13px;
-      line-height: 1.65;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.55;
+      letter-spacing: 0.01em;
+      white-space: pre-line;
       color: var(--muted);
       margin: 0 0 14px;
       max-width: 36em;
@@ -685,7 +694,7 @@
     .cover {
       aspect-ratio: 1 / 1; width: 100%; position: relative; overflow: hidden; background: #a89088;
     }
-    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; object-fit: cover; width: 100%; height: 100%; }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cover::after {
       content: ""; position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.26));
@@ -1235,6 +1244,92 @@
     }
     .modal-overlay.show .modal-box {
       animation: modalIn 0.35s ease, modalFloat 4s ease-in-out 0.35s infinite;
+    }
+    @media (max-width: 768px) {
+      .modal-overlay.show .modal-box {
+        animation: modalIn 0.35s ease;
+      }
+    }
+
+    /* Quick command pill chip bar */
+    .quick-pill-bar {
+      max-width: 640px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quick-pill-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    body.theme-dark .quick-pill {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f3e8e5;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .quick-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .quick-pill.copied {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .quick-pill .pill-check {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+
+    /* Auto NEW / UPDATED badge on bot covers */
+    .auto-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #fff;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .auto-badge.is-new {
+      background: linear-gradient(135deg, #c95f76, #a45d67);
+    }
+    .auto-badge.is-updated {
+      background: linear-gradient(135deg, #b8923a, #8d6e26);
     }
 
     .cmd-list {
@@ -2842,7 +2937,7 @@
     .yt-text-input:focus { border-bottom-color: var(--accent); }
     .yt-compose-actions {
       display: flex;
-      justify-content: flexend;
+      justify-content: flex-end;
       gap: 8px;
       margin-top: 10px;
     }
@@ -2981,7 +3076,7 @@
     .yt-edit-actions {
       display: flex;
       gap: 8px;
-      justify-content: flexend;
+      justify-content: flex-end;
       margin-top: 8px;
     }
 
@@ -4074,7 +4169,7 @@
         <div class="eyebrow" id="eyebrow">BOTS &amp; CHARACTERS</div>
         <h1 class="brand"><span class="brand-deco" aria-hidden="true">🌸</span><span class="brand-deco" aria-hidden="true">✦</span>𝓐𝓿𝓮𝓵𝓵𝓮 𝓒𝓱𝓮𝓻𝓻𝓎<span class="brand-deco" aria-hidden="true">♡</span><span class="brand-deco" aria-hidden="true">🌼</span></h1>
         <div class="brand-ornament" aria-hidden="true">✿ · 🍃 · ✦ · 💕 · 🌸</div>
-        <p class="hero-desc" id="heroDesc" style="display:none"></p>
+        <p class="hero-desc" id="heroDesc">Đào hồng nét mực nên thơ,<br>Mời người ghé lại, mộng mơ trọn đời.</p>
         <div class="hero-actions">
           <button type="button" class="random-btn" id="randomBotBtn">🎲 Gieo quẻ</button>
           <button type="button" class="ghost-link" id="heroExploreBtn">Khám phá kho nhân vật →</button>
@@ -4761,6 +4856,10 @@ function resolveTabDestination(rawTab, rawSub) {
   }
 
         var BOT_DATA = [
+    /* Mẹo badge tự động (hiện 14 ngày rồi tự tắt): thêm 1 dòng vào mỗi bot khi đăng/sửa:
+       addedAt: "2026-12-28",   // hiện badge NEW
+       updatedAt: "2026-12-28", // hiện badge UPDATED
+    */
 
     {
       id: "ren-vi",
@@ -4901,6 +5000,7 @@ Chỉ riêng với người duy nhất hắn không đoán trước được, c�
 
 - Morita Daichi: Bạn thân nhất của Elias từ năm nhất đại học. Thẳng thắn, sòng phẳng, không lợi dụng. Người duy nhất biết những thói quen xấu mà Elias luôn giấu kín sau vẻ ngoài hoàn hảo. Hay trêu chọc cơn si tình của bạn.
 - Kuroda Mayumi: Trưởng nhóm kỹ thuật tại Karasuma Software, hơn Elias 3 tuổi. Nghiêm khắc trong công việc. Từng rung động với Elias và cố ý để mùi nước hoa lên áo hắn gây hiểu lầm với {{user}}. Hiện Elias chủ động giữ khoảng cách rõ.
+- Đồng đội bóng rổ Đại học Kyoto: Tập luyện cùng Elias (đặc biệt thứ 3 và thứ 5). Một vài người trong nhóm có tính hay ăn chực.
 - Gia đình:
     + Ông bà nội: Người trực tiếp nuôi dạy Elias từ năm 2010-2023, là chỗ dựa tinh thần quan trọng nhất.
     + Cha mẹ: Công tác ở nước ngoài từ năm 2010, chu cấp tài chính đều đặn nhưng quan hệ xa cách.`,
@@ -4927,7 +5027,7 @@ Chỉ riêng với người duy nhất hắn không đoán trước được, c�
 - User is set up to be quiet and reserved -> char longs to hear user's inner thoughts
 - Thoughts are described in asterisks (*...*)
 
- - Image credit: Tensor + ChatGPT + Geminii -`,
+ - Image credit: Tensor + ChatGPT + Gemini -`,
       longHook: `She hadn't even opened her mouth.
 
 Just one fleeting *I'm so tired* crossed her mind...
@@ -6361,6 +6461,7 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       plot:"📖 Đọc Plot", chat:"💬 Gặp Bot", info:"✦ Xem thông tin", plotMissing:"Plot chưa được cập nhật💦",
       characters:"character", characters_plural:"characters",
       eyebrow:"BOTS & CHARACTERS",
+      heroDesc:"Đào hồng nét mực nên thơ,\nMời người ghé lại, mộng mơ trọn đời.",
       footer:"Avelle's Web · AI Character · Roleplay · Open World",
       musicError:"Không thể phát nhạc",
       tabBots:"🤖 Nhân vật", tabCommands:"📜 Lệnh", tabCommission:"✨ Comm, Req & Feedback",
@@ -6397,6 +6498,7 @@ Create an unexpected event, incident, or sudden plot twist at the EXACT current 
       plot:"📖 Read Plot", chat:"💬 Meet Bot", info:"✦ View details", plotMissing:"Plot is not available yet💦",
       characters:"character", characters_plural:"characters",
       eyebrow:"BOTS & CHARACTERS",
+      heroDesc:"Blush of cherry, ink turned to verse—\nstay awhile, and dream forever.",
       footer:"Avelle's Web · AI Character · Roleplay · Open World",
       musicError:"Cannot play music",
       tabBots:"🤖 Bots", tabCommands:"📜 Commands", tabCommission:"✨ Comm, Req & Feedback",
@@ -6753,6 +6855,11 @@ function toggleFav(id) {
     search.placeholder = t.search;
     empty.textContent = t.empty;
     document.getElementById("eyebrow").textContent = t.eyebrow;
+    var heroDescEl = document.getElementById("heroDesc");
+    if (heroDescEl && t.heroDesc) {
+      heroDescEl.textContent = t.heroDesc;
+      heroDescEl.style.display = "";
+    }
     var footerText = document.getElementById("footerText");
     if (footerText) footerText.textContent = t.footer;
     document.getElementById("tabBots").textContent = t.tabBots;
@@ -6791,6 +6898,15 @@ function toggleFav(id) {
     renderFeedback();
     meiQuoteIndex = 0;
     
+
+
+  
+  showMeiQuote();
+  setTimeout(seedLikesFromHtml, 800);
+    if (window.__meiUpdateVisitLabel) window.__meiUpdateVisitLabel();
+    if (window.__meiUpdateRandomLabel) window.__meiUpdateRandomLabel();
+  }
+
   /* Click → bắn trái tim / sparkle nhỏ */
   (function setupClickBurst() {
     var icons = ["♡", "💕", "✨", "✿", "💗"];
@@ -6819,14 +6935,6 @@ function toggleFav(id) {
     }, { passive: true });
   })();
 
-  
-  showMeiQuote();
-  setTimeout(seedLikesFromHtml, 800);
-    if (window.__meiUpdateVisitLabel) window.__meiUpdateVisitLabel();
-    if (window.__meiUpdateRandomLabel) window.__meiUpdateRandomLabel();
-  }
-
-  
   function normalizeTabId(raw) {
     if (!raw) return null;
     var t = String(raw).toLowerCase().trim();
@@ -8104,6 +8212,7 @@ function toggleFav(id) {
           '<ul>' +
           '<li>Ave nhận <strong>Bot OC</strong> (nhân vật gốc do bạn / Ave sáng tạo nếu bạn không có ý tưởng).</li>' +
           '<li>Ave nhận hầu hết thể loại: <strong>BG / BL / GL / NP</strong>… các chủ đề <strong>Tâm lý / Kinh dị / Trinh thám</strong>… cũng như các tag nặng hơn như <strong>Kink / Taboo / BDSM / Incest / NTR / Thô tục</strong>…</li>' +
+          '<li><strong>Nhận Bot NP</strong> (nhiều nhân vật): giá chỉ tính theo lượng Tokens, không phụ thu thêm theo số lượng nhân vật.</li>' +
           '<li>Bạn kể plot càng chi tiết, Ave build càng kỹ bấy nhiêu, đồng thời sẽ giúp bạn mở rộng các tình tiết sao cho thật Logic và cuốn hút.</li>' +
           '</ul>' +
           '<h4>⏱️ Thời gian hoàn thành</h4>' +
@@ -8396,471 +8505,6 @@ function toggleFav(id) {
         });
       });
     });
-    bindBriefBuilder(vi);
-  }
-
-  function buildBriefBuilderHtml(vi) {
-    var extraFields =
-      '<div id="briefExtraWrap" style="display:none;flex-direction:column;gap:10px">' +
-      '<div id="briefHtmlExtra" style="display:none"><div class="brief-label">' +
-      (vi ? 'Chi tiết code giao diện bạn muốn' : 'UI code details you want') +
-      '</div><textarea class="brief-textarea" id="briefHtmlNote" placeholder="' +
-      (vi ? 'VD: card nhân vật, màu chủ đạo, layout mobile...' : 'e.g. character card, main colors, mobile layout...') +
-      '"></textarea></div>' +
-      '<div id="briefPlatExtra" style="display:none"><div class="brief-label">' +
-      (vi ? 'Nền tảng khác (ghi rõ tên)' : 'Other platform (name it)') +
-      '</div><input class="brief-textarea" id="briefPlatNote" style="min-height:42px" placeholder="' +
-      (vi ? 'VD: SillyTavern, Discord bot...' : 'e.g. SillyTavern, Discord bot...') +
-      '" /></div></div>';
-
-    if (vi) {
-      return (
-        '<div class="brief-builder" id="briefBuilder">' +
-        '<h3>💰 Ước tính giá &amp; Soạn Brief gửi Ave</h3>' +
-        '<p class="brief-note"><strong>Note:</strong> Brief chỉ là bản sơ lược để mở đầu. Khi trao đổi, Ave sẽ hỏi thêm vài câu để nắm rõ ý tưởng, vibe và chi tiết bạn muốn  -  cứ yên tâm nhé 🍒</p>' +
-        '<div class="brief-form">' +
-        '<div><div class="brief-label">1. Loại dự án</div><div class="brief-pills" data-brief="type">' +
-        '<button type="button" class="brief-pill active" data-v="oc">Bot lẻ (OC)</button>' +
-        '<button type="button" class="brief-pill" data-v="np">Bot (NP)</button>' +
-        '<button type="button" class="brief-pill" data-v="ow" title="Tạm chưa nhận">OpenWorld (chưa nhận)</button>' +
-        '</div>' +
-        '<div id="briefNpWrap" style="display:none;margin-top:8px">' +
-        '<div class="brief-label">Số nhân vật NP (tối đa 20)</div>' +
-        '<input type="number" id="briefNpCount" min="2" max="20" value="2" class="brief-textarea" style="min-height:42px;max-width:140px" />' +
-        '</div></div>' +
-        '<div><div class="brief-label">2. Độ sâu Token</div><div class="brief-pills" data-brief="token">' +
-        '<button type="button" class="brief-pill active" data-v="s">&lt; 20K</button>' +
-        '<button type="button" class="brief-pill" data-v="m">20K-50K</button>' +
-        '<button type="button" class="brief-pill" data-v="l">50K+</button>' +
-        '<button type="button" class="brief-pill" data-v="free">Tự do</button>' +
-        '</div></div>' +
-        '<div><div class="brief-label">3. Nền tảng chính</div><div class="brief-pills" data-brief="plat">' +
-        '<button type="button" class="brief-pill active" data-v="GGAI">GGAI</button>' +
-        '<button type="button" class="brief-pill" data-v="Khác">Khác</button>' +
-        '</div></div>' +
-        '<div class="brief-checks">' +
-        '<label><input type="checkbox" id="briefHtml" /> Kèm code giao diện HTML/CSS</label>' +
-        '<label><input type="checkbox" id="briefNsfw" checked /> Có yếu tố NSFW (Xác nhận 18+)</label>' +
-        '</div>' +
-        extraFields +
-        '<div><div class="brief-label">4. Tóm tắt ý tưởng / Plot của bạn</div>' +
-        '<textarea class="brief-textarea" id="briefPlot" placeholder="VD: Tổng tài chiếm hữu + thư ký ngây thơ, slow-burn hiện đại..."></textarea></div>' +
-        '</div>' +
-        '<div class="brief-side">' +
-        '<div><div class="brief-label">Ước tính / Hướng xử lý</div><div class="brief-price" id="briefPrice">50.000 - 100.000 VND</div>' +
-        '<div class="brief-meta" id="briefTime" style="display:none"></div></div>' +
-        '<div class="brief-preview" id="briefPreview"></div>' +
-        '<div class="brief-actions">' +
-        '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Sao chép Brief</button>' +
-        '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/aev.eeychr/" target="_blank" rel="noopener">Nhắn Facebook Ave ↗</a>' +
-        '</div>' +
-        '</div></div>'
-      );
-    }
-    return (
-      '<div class="brief-builder" id="briefBuilder">' +
-      '<h3>💰 Price estimate &amp; Brief for Ave</h3>' +
-      '<p class="brief-note"><strong>Note:</strong> This brief is only a starting outline. While chatting, Ave will ask a few more questions to understand your idea, vibe, and the details you want  -  no pressure at all 🍒</p>' +
-      '<div class="brief-form">' +
-      '<div><div class="brief-label">1. Project type</div><div class="brief-pills" data-brief="type">' +
-      '<button type="button" class="brief-pill active" data-v="oc">Single bot (OC)</button>' +
-      '<button type="button" class="brief-pill" data-v="np">Bot (NP)</button>' +
-      '<button type="button" class="brief-pill" data-v="ow" title="Not open yet">OpenWorld (not open yet)</button>' +
-      '</div>' +
-      '<div id="briefNpWrap" style="display:none;margin-top:8px">' +
-      '<div class="brief-label">NP character count (max 20)</div>' +
-      '<input type="number" id="briefNpCount" min="2" max="20" value="2" class="brief-textarea" style="min-height:42px;max-width:140px" />' +
-      '</div></div>' +
-      '<div><div class="brief-label">2. Token depth</div><div class="brief-pills" data-brief="token">' +
-      '<button type="button" class="brief-pill active" data-v="s">&lt; 20K</button>' +
-      '<button type="button" class="brief-pill" data-v="m">20K-50K</button>' +
-      '<button type="button" class="brief-pill" data-v="l">50K+</button>' +
-      '<button type="button" class="brief-pill" data-v="free">Flexible</button>' +
-      '</div></div>' +
-      '<div><div class="brief-label">3. Main platform</div><div class="brief-pills" data-brief="plat">' +
-      '<button type="button" class="brief-pill active" data-v="GGAI">GGAI</button>' +
-      '<button type="button" class="brief-pill" data-v="ClankWorld">ClankWorld</button>' +
-      '<button type="button" class="brief-pill" data-v="Janitor AI">Janitor AI</button>' +
-      '<button type="button" class="brief-pill" data-v="Other">Other</button>' +
-      '</div></div>' +
-      '<div class="brief-checks">' +
-      '<label><input type="checkbox" id="briefHtml" /> Include HTML/CSS UI code</label>' +
-      '<label><input type="checkbox" id="briefNsfw" checked /> NSFW elements (18+ confirmed)</label>' +
-      '</div>' +
-      extraFields +
-      '<div><div class="brief-label">4. Your idea / plot summary</div>' +
-      '<textarea class="brief-textarea" id="briefPlot" placeholder="e.g. Possessive CEO + naive secretary, modern slow-burn..."></textarea></div>' +
-      '</div>' +
-      '<div class="brief-side">' +
-      '<div><div class="brief-label">Estimate / Next step</div><div class="brief-price" id="briefPrice">$2 - $4</div>' +
-      '<div class="brief-meta" id="briefTime" style="display:none"></div></div>' +
-      '<div class="brief-preview" id="briefPreview"></div>' +
-      '<div class="brief-actions">' +
-      '<button type="button" class="btn-action btn-chat" id="briefCopy">📋 Copy Brief</button>' +
-      '<a class="btn-action btn-plot" id="briefFb" href="https://www.facebook.com/aev.eeychr/" target="_blank" rel="noopener">Message Ave on Facebook ↗</a>' +
-      '</div>' +
-      '</div></div>'
-    );
-  }
-
-  function bindBriefBuilder(vi) {
-    var root = document.getElementById("briefBuilder");
-    if (!root) return;
-    var state = { type: "oc", token: "s", plat: "GGAI" };
-
-    function selected(group) {
-      var btn = root.querySelector('[data-brief="' + group + '"] .brief-pill.active');
-      return btn ? btn.getAttribute("data-v") : null;
-    }
-
-    function syncExtraFields() {
-      var plat = selected("plat") || "GGAI";
-      var otherOn = (plat === "Khác" || plat === "Other");
-      /* HTML/CSS chỉ cho GGAI · Janitor AI */
-      var htmlAllowed = (plat === "GGAI" || plat === "Janitor AI");
-      var htmlCb = document.getElementById("briefHtml");
-      var htmlLabel = htmlCb ? htmlCb.closest("label") : null;
-      if (htmlLabel) htmlLabel.style.display = htmlAllowed ? "" : "none";
-      if (!htmlAllowed && htmlCb) htmlCb.checked = false;
-      var htmlOn = htmlAllowed && !!(htmlCb && htmlCb.checked);
-      var wrap = document.getElementById("briefExtraWrap");
-      var htmlBox = document.getElementById("briefHtmlExtra");
-      var platBox = document.getElementById("briefPlatExtra");
-      if (wrap) wrap.style.display = (htmlOn || otherOn) ? "flex" : "none";
-      if (htmlBox) htmlBox.style.display = htmlOn ? "block" : "none";
-      if (platBox) platBox.style.display = otherOn ? "block" : "none";
-    }
-
-    function isClankPlat(plat) {
-      return String(plat || "") === "ClankWorld";
-    }
-
-    function syncTokenPills(preferKeep) {
-      var group = root.querySelector('[data-brief="token"]');
-      if (!group) return;
-      var wrap = group.parentNode;
-      var labelEl = wrap ? wrap.querySelector(".brief-label") : null;
-      var plat = selected("plat") || state.plat || "GGAI";
-      var clank = isClankPlat(plat);
-      var otherPlat = (plat === "Khác" || plat === "Other");
-      var cur = selected("token") || state.token || (clank ? "ck" : "s");
-      if (wrap) wrap.style.display = "";
-      if (clank) {
-        if (labelEl) labelEl.textContent = vi
-          ? "2. Độ sâu (ký tự  -  Clank tối đa 25.000)"
-          : "2. Depth (chars  -  Clank max 25,000)";
-        var c1 = (cur === "ck" || cur === "s") ? " active" : "";
-        var c2 = (cur === "cl" || cur === "m") ? " active" : "";
-        if (!c1 && !c2) c1 = " active";
-        group.innerHTML =
-          '<button type="button" class="brief-pill' + c1 + '" data-v="ck">' +
-          (vi ? "10.000 - 20.000 ký tự" : "10,000 - 20,000 chars") + "</button>" +
-          '<button type="button" class="brief-pill' + c2 + '" data-v="cl">' +
-          (vi ? "20.000 - 25.000 ký tự" : "20,000 - 25,000 chars") + "</button>";
-        return;
-      }
-      if (otherPlat) {
-        /* Nền tảng Khác: chưa biết limit → chỉ Tự do */
-        if (labelEl) labelEl.textContent = vi ? "2. Độ sâu" : "2. Depth";
-        group.innerHTML =
-          '<button type="button" class="brief-pill active" data-v="free">' +
-          (vi ? "Tự do / trao đổi khi chat" : "Flexible / discuss in chat") + "</button>";
-        return;
-      }
-      /* GGAI · Janitor AI: token như cũ */
-      if (labelEl) labelEl.textContent = vi ? "2. Độ sâu Token" : "2. Token depth";
-      var map = { s: "s", m: "m", l: "l", free: "free", ck: "s", cl: "m" };
-      var tok = map[cur] || "s";
-      group.innerHTML =
-        '<button type="button" class="brief-pill' + (tok === "s" ? " active" : "") + '" data-v="s">&lt; 20K</button>' +
-        '<button type="button" class="brief-pill' + (tok === "m" ? " active" : "") + '" data-v="m">20K-50K</button>' +
-        '<button type="button" class="brief-pill' + (tok === "l" ? " active" : "") + '" data-v="l">50K+</button>' +
-        '<button type="button" class="brief-pill' + (tok === "free" ? " active" : "") + '" data-v="free">' +
-        (vi ? "Tự do" : "Flexible") + "</button>";
-    }
-
-    var lastPlatMode = null; /* clank | other | normal */
-    function refresh() {
-      state.plat = selected("plat") || "GGAI";
-      var mode = isClankPlat(state.plat) ? "clank"
-        : ((state.plat === "Khác" || state.plat === "Other") ? "other" : "normal");
-      if (mode !== lastPlatMode) {
-        lastPlatMode = mode;
-        syncTokenPills(true);
-      }
-      state.type = selected("type") || "oc";
-      state.token = selected("token") || (mode === "clank" ? "ck" : (mode === "other" ? "free" : "s"));
-      state.plat = selected("plat") || "GGAI";
-      var npWrap = document.getElementById("briefNpWrap");
-      if (npWrap) npWrap.style.display = (state.type === "np") ? "block" : "none";
-      var npEl = document.getElementById("briefNpCount");
-      var npCount = 2;
-      if (npEl) {
-        npCount = parseInt(npEl.value || "2", 10) || 2;
-        if (npCount < 2) npCount = 2;
-        if (npCount > 20) npCount = 20;
-        npEl.value = String(npCount);
-      }
-      state.npCount = npCount;
-      syncExtraFields();
-
-      var priv = false;
-      var html = !!(document.getElementById("briefHtml") || {}).checked;
-      var nsfw = !!(document.getElementById("briefNsfw") || {}).checked;
-      var plot = (document.getElementById("briefPlot") || {}).value || "";
-      var htmlNote = (document.getElementById("briefHtmlNote") || {}).value || "";
-      var platNote = (document.getElementById("briefPlatNote") || {}).value || "";
-      var platDisplay = state.plat;
-      if ((state.plat === "Khác" || state.plat === "Other") && platNote.trim()) {
-        platDisplay = state.plat + "  -  " + platNote.trim();
-      }
-
-      var price = "", time = "", typeLabel = "", tokenLabel = "";
-      var isOw = state.type === "ow";
-
-      function typeLabelOf() {
-        if (state.type === "np") return vi ? ("Bot NP (" + state.npCount + " nhân vật)") : ("NP bot (" + state.npCount + " characters)");
-        if (state.type === "ow") return vi ? "OpenWorld (tự sáng tạo)" : "OpenWorld (original)";
-        return vi ? "Bot lẻ (OC)" : "Single bot (OC)";
-      }
-
-      var isFreeToken = state.token === "free";
-      var isClankDepth = state.token === "ck" || state.token === "cl" || isClankPlat(state.plat);
-
-      if (isFreeToken) {
-        typeLabel = typeLabelOf();
-        tokenLabel = vi ? "Tự do" : "Flexible";
-        price = vi ? "Không báo giá theo token" : "No token-based price";
-        if (state.type === "np") {
-          time = vi
-            ? "Bot NP · viết tự do: khoảng 5-14 ngày tùy số nhân vật & độ dài (trao đổi khi chat)."
-            : "NP bot · flexible length: about 5-14 days depending on character count & length (discuss in chat).";
-        } else if (isOw) {
-          time = vi
-            ? "OpenWorld tự sáng tạo · viết tự do: khoảng 5-14 ngày tùy độ rộng thế giới (trao đổi khi chat)."
-            : "Original OpenWorld · flexible length: about 5-14 days depending on world scale (discuss in chat).";
-        } else {
-          time = vi
-            ? "Ave viết tự do theo plot, không ràng buộc độ dài / số token. Giá sẽ trao đổi riêng nếu cần."
-            : "Ave writes freely based on the plot  -  no length/token requirement. Price discussed separately if needed.";
-        }
-      } else if (state.token === "ck" || state.token === "cl") {
-        /* ClankWorld: giới hạn 25.000 ký tự ≈ dưới 10K token → luôn mức giá thấp nhất */
-        typeLabel = typeLabelOf();
-        tokenLabel = state.token === "ck"
-          ? (vi ? "10.000 - 20.000 ký tự (Clank)" : "10,000 - 20,000 chars (Clank)")
-          : (vi ? "20.000 - 25.000 ký tự (Clank)" : "20,000 - 25,000 chars (Clank)");
-        price = vi ? "50.000 - 100.000 VND" : "$2 - $4";
-        if (state.type === "np" || isOw) {
-          time = vi ? "5 - 7 ngày (trễ nhất 10 ngày)" : "5 - 7 days (max 10)";
-        } else {
-          time = vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)";
-        }
-      } else {
-        typeLabel = typeLabelOf();
-        /* Match commission: <20K 50-100K/$2-4 ; 20-50K 100-180K/$4-7 ; 50K+ 180K+/from $7 */
-        if (state.token === "s") {
-          price = vi ? "50.000 - 100.000 VND" : "$2 - $4";
-          tokenLabel = "< 20K";
-          time = state.type === "np"
-            ? (vi ? "5 - 7 ngày (trễ nhất 10 ngày, tùy số nhân vật)" : "5 - 7 days (max 10, depends on character count)")
-            : (vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)");
-        } else if (state.token === "m") {
-          price = vi ? "100.000 - 180.000 VND" : "$4 - $7";
-          tokenLabel = "20K-50K";
-          time = state.type === "np"
-            ? (vi ? "7 - 10 ngày (trễ nhất 12 ngày, tùy số nhân vật)" : "7 - 10 days (max 12, depends on character count)")
-            : (vi ? "3 - 5 ngày (trễ nhất 7 ngày)" : "3 - 5 days (max 7)");
-        } else {
-          price = vi ? "180.000 VND trở lên" : "from $7";
-          tokenLabel = "50K+";
-          time = state.type === "np"
-            ? (vi ? "10 - 14 ngày (trễ nhất 14 ngày, tùy số nhân vật)" : "10 - 14 days (max 14, depends on character count)")
-            : (vi ? "5 - 7 ngày" : "5 - 7 days");
-        }
-      }
-      if (html && !isFreeToken) {
-        price += vi ? " (kèm HTML/CSS, không phụ thu)" : " (incl. HTML/CSS, no extra fee)";
-      }
-
-      document.getElementById("briefPrice").textContent = price;
-      var briefTimeEl = document.getElementById("briefTime");
-      if (briefTimeEl) { briefTimeEl.style.display = "none"; briefTimeEl.textContent = ""; }
-
-      var lines;
-      if (vi) {
-        var scaleLine = (state.token === "ck" || state.token === "cl")
-          ? ("• Quy mô: " + tokenLabel)
-          : (isFreeToken
-            ? "• Quy mô: Tự do / trao đổi khi chat"
-            : ("• Quy mô: " + tokenLabel + " tokens"));
-        lines = [
-          "【 ĐƠN COMMISSION GỬI AVELLE 】",
-          "• Loại: " + typeLabel,
-          scaleLine,
-          "• Nền tảng: " + platDisplay,
-          "• Yếu tố thêm: " + [
-            nsfw ? "NSFW/18+ (Xác nhận đủ 18)" : "SFW",
-            html ? "Kèm HTML/CSS" : null
-          ].filter(Boolean).join(" · ")
-        ];
-        if (html && htmlNote.trim()) lines.push("• Chi tiết UI: " + htmlNote.trim());
-        if (isFreeToken) {
-          lines.push("• Độ sâu token: Tự do (không ràng buộc độ dài)");
-          lines.push("• Giá: Không báo giá theo token  -  trao đổi riêng nếu cần.");
-          lines.push("• Ghi chú: " + time);
-        } else {
-          lines.push("• Ước tính tham khảo: " + price);
-          lines.push("• Thời gian dự kiến: " + time);
-        }
-        lines.push("• Ý tưởng / Plot: " + (plot.trim() || "(Chưa điền plot chi tiết)"));
-      } else {
-        var scaleLineEn = (state.token === "ck" || state.token === "cl")
-          ? ("• Scale: " + tokenLabel)
-          : (isFreeToken
-            ? "• Scale: Flexible / discuss in chat"
-            : ("• Scale: " + tokenLabel + " tokens"));
-        lines = [
-          "【 COMMISSION REQUEST FOR AVELLE 】",
-          "• Type: " + typeLabel,
-          scaleLineEn,
-          "• Platform: " + platDisplay,
-          "• Extra: " + [
-            nsfw ? "NSFW/18+ (18+ confirmed)" : "SFW",
-            html ? "Include HTML/CSS" : null
-          ].filter(Boolean).join(" · ")
-        ];
-        if (html && htmlNote.trim()) lines.push("• UI details: " + htmlNote.trim());
-        if (isFreeToken) {
-          lines.push("• Token depth: Flexible (no length requirement)");
-          lines.push("• Price: No token-based quote  -  discuss separately if needed.");
-          lines.push("• Note: " + time);
-        } else {
-          lines.push("• Reference estimate: " + price);
-          lines.push("• Expected time: " + time);
-        }
-        lines.push("• Idea / Plot: " + (plot.trim() || "(Plot details not filled yet)"));
-      }
-      document.getElementById("briefPreview").textContent = lines.join("\n");
-      window.__meiBriefText = lines.join("\n");
-    }
-
-    function openCanonCheckModal() {
-      var modal = document.getElementById("canonCheckModal");
-      if (!modal) return;
-      var title = document.getElementById("canonCheckTitle");
-      var desc = document.getElementById("canonCheckDesc");
-      var desc2 = document.getElementById("canonCheckDesc2");
-      var yes = document.getElementById("canonCheckYes");
-      var no = document.getElementById("canonCheckNo");
-      var worksList = document.getElementById("canonWorksList");
-      if (vi) {
-        if (title) title.textContent = "Từ tác phẩm có sẵn";
-        if (desc) desc.textContent = "Loại này cần Ave check trước xem đã biết / đã nghiên cứu tác phẩm đó chưa, rồi mới báo giá và nhận đơn.";
-        if (desc2) desc2.textContent = "Trước khi nhắn Ave, bạn vui lòng xem trước danh sách tác phẩm Ave đã xem/đọc nhé.";
-        if (worksList) worksList.textContent = "📚 Xem danh sách tác phẩm Ave đã xem/đọc";
-        if (yes) yes.textContent = "Liên hệ Ave";
-        if (no) no.textContent = "Hủy";
-      } else {
-        if (title) title.textContent = "Based on existing work";
-        if (desc) desc.textContent = "For this type, Ave needs to check first whether the work is already known/researched before quoting or accepting the order.";
-        if (desc2) desc2.textContent = "Please check Ave's watch/read list before messaging.";
-        if (worksList) worksList.textContent = "📚 View Ave's watch/read list";
-        if (yes) yes.textContent = "Contact Ave";
-        if (no) no.textContent = "Cancel";
-      }
-      modal.classList.add("show");
-    }
-    function closeCanonCheckModal() {
-      var modal = document.getElementById("canonCheckModal");
-      if (modal) modal.classList.remove("show");
-    }
-    function selectTypePill(value) {
-      var group = root.querySelector('[data-brief="type"]');
-      if (!group) return;
-      group.querySelectorAll(".brief-pill").forEach(function (b) {
-        b.classList.toggle("active", b.getAttribute("data-v") === value);
-      });
-      refresh();
-    }
-
-    root.querySelectorAll(".brief-pills").forEach(function (group) {
-      group.addEventListener("click", function (e) {
-        var btn = e.target.closest(".brief-pill");
-        if (!btn || !group.contains(btn)) return;
-        var kind = group.getAttribute("data-brief");
-        var val = btn.getAttribute("data-v");
-        if (kind === "type" && val === "canon") {
-          if (window.playClick) window.playClick("soft");
-          group.querySelectorAll(".brief-pill").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          refresh();
-          openCanonCheckModal();
-          return;
-        }
-        group.querySelectorAll(".brief-pill").forEach(function (b) { b.classList.remove("active"); });
-        btn.classList.add("active");
-        if (window.playClick) window.playClick("soft");
-        refresh();
-      });
-    });
-
-    var canonYes = document.getElementById("canonCheckYes");
-    var canonNo = document.getElementById("canonCheckNo");
-    var canonModal = document.getElementById("canonCheckModal");
-    if (canonYes) {
-      canonYes.addEventListener("click", function () {
-        if (window.playClick) window.playClick("pop");
-        closeCanonCheckModal();
-        /* keep canon selected */
-      });
-    }
-    if (canonNo) {
-      canonNo.addEventListener("click", function () {
-        if (window.playClick) window.playClick("soft");
-        closeCanonCheckModal();
-        selectTypePill("oc");
-      });
-    }
-    if (canonModal) {
-      canonModal.addEventListener("click", function (e) {
-        if (e.target === canonModal) {
-          closeCanonCheckModal();
-          selectTypePill("oc");
-        }
-      });
-    }
-    ["briefHtml", "briefNsfw", "briefNpCount"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener("change", refresh);
-    });
-    ["briefPlot", "briefHtmlNote", "briefPlatNote"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener("input", refresh);
-    });
-    var copyBtn = document.getElementById("briefCopy");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        if (window.playClick) window.playClick("pop");
-        var text = window.__meiBriefText || "";
-        copyTextSilently(text, function () {
-          showToast(vi ? "Đã sao chép brief!" : "Brief copied!");
-        });
-      });
-    }
-    var fbBtn = document.getElementById("briefFb");
-    if (fbBtn) {
-      fbBtn.addEventListener("click", function () {
-        if (window.playClick) window.playClick("pop");
-        var text = window.__meiBriefText || "";
-        if (text) {
-          copyTextSilently(text, function () {
-            showToast(vi ? "Đã tự copy Brief! Chỉ cần dán vào Messenger cho Ave nhé 💕" : "Brief auto-copied! Just paste it in Messenger 💕");
-          });
-        }
-      });
-    }
-    refresh();
   }
 
   function copyTextSilently(text, onSuccess) {
@@ -8901,52 +8545,38 @@ function toggleFav(id) {
 
     var quickWrap = document.getElementById("quickCmdSection");
     if (quickWrap) {
-      quickWrap.innerHTML = "";
-      quickWrap.style.display = "none";
-    }
-    if (false && quickWrap) {
       var utils = window.__meiSiteUtils;
       var quickList = (utils && utils.QUICK_SLASH_COMMANDS) || [
-        { num: 1, cmd: "/status", copyText: "/status ", viTitle: "Xem bảng tâm lý & chỉ số", enTitle: "Psychological status & stats", viHint: "Gõ /status hoặc /status [Tên]", enHint: "Type /status or /status [Name]" },
-        { num: 2, cmd: "/mind", copyText: "/mind ", viTitle: "Đọc suy nghĩ thầm kín", enTitle: "Read inner thoughts", viHint: "Gõ /mind hoặc /mind [Tên]", enHint: "Type /mind or /mind [Name]" },
-        { num: 3, cmd: "/addnpc:", copyText: "/addnpc: [Tên] | [Vai trò] | [Tính cách]", viTitle: "Thêm NPC mới vào thế giới", enTitle: "Add a new NPC to world", viHint: "Điền tên, vai trò, tính cách", enHint: "Fill Name | Role | Personality" },
-        { num: 4, cmd: "/checkphone", copyText: "/checkphone ", viTitle: "Lén kiểm tra điện thoại", enTitle: "Check character phone", viHint: "Gõ /checkphone [Tên]", enHint: "Type /checkphone [Name]" },
-        { num: 5, cmd: "/pov", copyText: "/pov ", viTitle: "Đổi góc nhìn sang nhân vật khác", enTitle: "Switch POV to another char", viHint: "Gõ /pov [Tên]", enHint: "Type /pov [Name]" },
-        { num: 6, cmd: "/text", copyText: "/text [Tên]: ", viTitle: "Nhắn tin từ xa khi khác chỗ", enTitle: "Send remote text message", viHint: "Gõ /text [Tên]: [Nội dung]", enHint: "Type /text [Name]: [Message]" },
-        { num: 7, cmd: "/drama", copyText: "/drama ", viTitle: "Kích hoạt biến cố bất ngờ", enTitle: "Trigger unexpected drama", viHint: "Gõ /drama hoặc /drama [gợi ý]", enHint: "Type /drama or /drama [hint]" }
+        { num: 1, cmd: "/status", copyText: "/status ", viTitle: "Xem bảng tâm lý & chỉ số", enTitle: "Psychological status & stats" },
+        { num: 2, cmd: "/mind", copyText: "/mind ", viTitle: "Đọc suy nghĩ thầm kín", enTitle: "Read inner thoughts" },
+        { num: 3, cmd: "/addnpc:", copyText: "/addnpc: [Tên] | [Vai trò] | [Tính cách]", viTitle: "Thêm NPC mới vào thế giới", enTitle: "Add a new NPC to world" },
+        { num: 4, cmd: "/checkphone", copyText: "/checkphone ", viTitle: "Lén kiểm tra điện thoại", enTitle: "Check character phone" },
+        { num: 5, cmd: "/pov", copyText: "/pov ", viTitle: "Đổi góc nhìn sang nhân vật khác", enTitle: "Switch POV to another char" },
+        { num: 6, cmd: "/text", copyText: "/text [Tên]: ", viTitle: "Nhắn tin từ xa khi khác chỗ", enTitle: "Send remote text message" },
+        { num: 7, cmd: "/drama", copyText: "/drama ", viTitle: "Kích hoạt biến cố bất ngờ", enTitle: "Trigger unexpected drama" }
       ];
       var sectionPayloads = {};
+      quickWrap.style.display = "block";
       quickWrap.innerHTML =
-        '<div class="quick-cmd-card">' +
-        '<div class="quick-cmd-head">' +
-        "<h3>" + (vi ? "⚡ Copy từng lệnh trong bộ 7 lệnh Phụ Trợ" : "⚡ Copy Individual Prompts (7 Auxiliary Commands)") + "</h3>" +
-        '<span class="quick-cmd-sub">' + (vi ? "Bấm Copy để lấy trọn bộ prompt hướng dẫn của riêng lệnh đó" : "Click Copy to grab the complete prompt rules for that single command") + "</span>" +
-        "</div>" +
-        '<div class="quick-cmd-grid">' +
-        quickList.map(function (item, idx) {
-          var n = item.num || (idx + 1);
-          var fullSection = (utils && utils.extractAuxCommandSection)
-            ? utils.extractAuxCommandSection(fullAuxText, n)
-            : "";
-          var payload = fullSection || item.copyText || item.cmd;
-          sectionPayloads[item.cmd] = payload;
-          var lenLabel = payload.length >= 1000
-            ? ("~" + (payload.length / 1000).toFixed(1) + "K " + t.charsLabel)
-            : (payload.length + " " + t.charsLabel);
-          return (
-            '<div class="quick-cmd-item">' +
-              '<div class="quick-cmd-info">' +
-                '<div class="quick-cmd-code">' + escapeHtml(item.cmd) + "</div>" +
-                '<div class="quick-cmd-title">' + escapeHtml(vi ? item.viTitle : item.enTitle) + "</div>" +
-                '<div class="quick-cmd-hint">' + escapeHtml((vi ? item.viHint : item.enHint) + " · " + lenLabel) + "</div>" +
-              "</div>" +
-              '<button type="button" class="quick-copy-btn" data-quick-cmd="' + escapeHtml(item.cmd) + '" aria-label="' + escapeHtml((vi ? "Copy toàn bộ prompt lệnh " : "Copy full prompt for ") + item.cmd) + '">' +
-                "📋 Copy" +
-              "</button>" +
-            "</div>"
-          );
-        }).join("") +
-        "</div></div>";
+        '<div class="quick-pill-bar">' +
+          '<div class="quick-pill-label">' + (vi ? "⚡ Copy nhanh từng lệnh phụ trợ" : "⚡ Quick-copy single command") + '</div>' +
+          '<div class="quick-pill-row">' +
+            quickList.map(function (item, idx) {
+              var n = item.num || (idx + 1);
+              var fullSection = (utils && utils.extractAuxCommandSection)
+                ? utils.extractAuxCommandSection(fullAuxText, n)
+                : "";
+              var payload = fullSection || item.copyText || item.cmd;
+              sectionPayloads[item.cmd] = payload;
+              var tip = (vi ? item.viTitle : item.enTitle) + " · " + payload.length + " " + t.charsLabel;
+              return (
+                '<button type="button" class="quick-pill" data-quick-cmd="' + escapeHtml(item.cmd) + '" title="' + escapeHtml(tip) + '" aria-label="' + escapeHtml((vi ? "Copy lệnh " : "Copy ") + item.cmd) + '">' +
+                  escapeHtml(item.cmd) +
+                '</button>'
+              );
+            }).join("") +
+          '</div>' +
+        '</div>';
 
       quickWrap.querySelectorAll("[data-quick-cmd]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -8954,7 +8584,13 @@ function toggleFav(id) {
           var cmdKey = btn.getAttribute("data-quick-cmd") || "";
           var payload = sectionPayloads[cmdKey] || cmdKey;
           copyTextSilently(payload, function () {
-            showToast((vi ? "Đã copy toàn bộ lệnh " : "Copied full prompt for ") + cmdKey + " (" + payload.length + " " + t.charsLabel + ")!");
+            btn.classList.add("copied");
+            btn.innerHTML = escapeHtml(cmdKey) + ' <span class="pill-check">✓</span>';
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              btn.textContent = cmdKey;
+            }, 1400);
+            showToast((vi ? "Đã copy lệnh " : "Copied ") + cmdKey + " (" + payload.length + " " + t.charsLabel + ")!");
           });
         });
       });
@@ -9228,10 +8864,26 @@ function toggleFav(id) {
         return '<span class="' + cls + '">' + escapeHtml(tag) + "</span>";
       }).join("");
 
+      var autoBadgeHtml = (function () {
+        var nowMs = Date.now();
+        var windowMs = 14 * 24 * 60 * 60 * 1000;
+        function isRecent(dateStr) {
+          if (!dateStr) return false;
+          var parsed = Date.parse(dateStr + "T00:00:00");
+          if (isNaN(parsed)) return false;
+          var diff = nowMs - parsed;
+          return diff >= -86400000 && diff <= windowMs;
+        }
+        if (isRecent(bot.addedAt)) return '<span class="auto-badge is-new">NEW</span>';
+        if (isRecent(bot.updatedAt)) return '<span class="auto-badge is-updated">UPDATED</span>';
+        return "";
+      })();
+
       return (
         '<article class="card" data-id="' + escapeHtml(bot.id) + '" id="bot-' + escapeHtml(bot.id) + '">' +
         '<div class="cover">' +
         (bot.avatar ? '<img src="' + escapeHtml(bot.avatar) + '" alt="" loading="lazy">' : "") +
+        autoBadgeHtml +
         '<div class="' + labelCls + '">' + escapeHtml(bot.coverLabel || (isLocked ? (lockCopy.badge || "LOCK") : "CHARACTER")) + "</div>" +
         '<button type="button" class="heart-btn" data-fav="' + escapeHtml(bot.id) + '" aria-label="Like">' +
         "<span>❤️</span>" +
@@ -9425,10 +9077,13 @@ function toggleFav(id) {
       });
       try { localStorage.setItem("mei_theme", theme); } catch (e) {}
     }
-    /* Luôn vào web bằng dark; user vẫn bật Light bằng nút nếu muốn */
+    /* Giữ nguyên theme user đã chọn; lần đầu vào web mặc định dark */
     var saved = "dark";
-    try { localStorage.setItem("mei_theme", "dark"); } catch (e) {}
-    applyTheme("dark");
+    try {
+      var stored = localStorage.getItem("mei_theme");
+      if (stored === "light" || stored === "dark") saved = stored;
+    } catch (e) {}
+    applyTheme(saved);
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var theme = btn.getAttribute("data-theme") || "light";
@@ -9548,7 +9203,11 @@ function toggleFav(id) {
       var lab = document.getElementById("heroFeatureLabel");
       if (lab) lab.textContent = (lang === "vi") ? "Nhân vật hôm nay" : "Featured character";
       var desc = document.getElementById("heroDesc");
-      if (desc) { desc.style.display = "none"; desc.textContent = ""; }
+      if (desc) {
+        var td = (I18N[lang] && I18N[lang].heroDesc) || "";
+        desc.textContent = td;
+        desc.style.display = td ? "" : "none";
+      }
       if (meetBtn) meetBtn.textContent = (lang === "vi") ? "Gặp Bot" : "Meet Bot";
       if (plotBtn) plotBtn.textContent = (lang === "vi") ? "Đọc Plot" : "Read Plot";
       if (detailBtn) detailBtn.title = (lang === "vi") ? "Xem chi tiết trong kho" : "View in roster";
