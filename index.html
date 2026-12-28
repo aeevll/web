@@ -1309,6 +1309,102 @@
       opacity: 0.9;
     }
 
+    /* Compact sticky-action Bot Info Modal (mobile fits Plot + Meet Bot without scrolling) */
+    .bot-info-box {
+      display: flex;
+      flex-direction: column;
+      max-height: 88dvh;
+      overflow: hidden;
+    }
+    .bot-info-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0 8px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(164, 93, 103, 0.08);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    body.theme-dark .bot-info-tabs {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .bot-info-tab {
+      flex: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    body.theme-dark .bot-info-tab { color: rgba(243, 232, 229, 0.72); }
+    .bot-info-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(164, 93, 103, 0.28);
+    }
+    .bot-info-box .bot-info-hook {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+      margin-bottom: 10px;
+    }
+    .bot-info-box .bot-info-actions {
+      flex-shrink: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      margin-top: 0;
+    }
+    @media (max-width: 768px) {
+      .bot-info-box {
+        max-height: 86dvh;
+        padding: 18px 16px 14px;
+      }
+      .bot-info-tab {
+        font-size: 0.74rem;
+        padding: 6px 8px;
+      }
+    }
+
+    /* Subtle Cherry Blossom Editorial glassmorphism & blush glow on cards */
+    .card {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      border-color: rgba(201, 95, 118, 0.42);
+      box-shadow: 0 18px 38px rgba(164, 93, 103, 0.18);
+    }
+    body.theme-dark .card:hover {
+      border-color: rgba(232, 148, 166, 0.36);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(232, 148, 166, 0.14);
+    }
+
+    /* Automatically honor system reduced-motion setting */
+    @media (prefers-reduced-motion: reduce) {
+      .modal-overlay.show .modal-box,
+      .sakura-bg {
+        animation: none !important;
+      }
+      .click-burst {
+        display: none !important;
+      }
+      .card, .quick-pill, .bot-info-tab {
+        transition: none !important;
+      }
+    }
+
     /* Auto NEW / UPDATED badge on bot covers */
     .auto-badge {
       position: absolute;
@@ -4368,6 +4464,7 @@
         </div>
         <div class="bot-info-links" id="botInfoTopLinks"></div>
       </div>
+      <div class="bot-info-tabs" id="botInfoTabs" role="tablist"></div>
       <div class="bot-info-hook" id="botInfoHook"></div>
       <div class="bot-info-actions" id="botInfoActions"></div>
     </div>
@@ -7346,7 +7443,51 @@ function toggleFav(id) {
           (lang === "vi" ? "🛠️ Feedback / Góp ý" : "🛠️ Feedback") +
         "</button>";
     }
-    document.getElementById("botInfoHook").innerHTML = formatHookHtml(bot.longHook || bot.hook || "");
+    var rawLong = String(bot.longHook || bot.hook || "");
+    var splitParts = rawLong.split(/={3,}[^=]*={3,}/);
+    var introText = (splitParts[0] || rawLong).trim();
+    var profileText = splitParts.length > 1 ? splitParts.slice(1).join("\n\n").trim() : "";
+
+    var hookEl = document.getElementById("botInfoHook");
+    var tabsEl = document.getElementById("botInfoTabs");
+    function renderInfoTab(tabName) {
+      if (tabName === "profile" && profileText) {
+        hookEl.innerHTML = formatHookHtml(profileText);
+      } else {
+        hookEl.innerHTML = formatHookHtml(introText);
+      }
+      hookEl.scrollTop = 0;
+      if (tabsEl) {
+        tabsEl.querySelectorAll(".bot-info-tab").forEach(function (btn) {
+          var active = btn.getAttribute("data-info-tab") === tabName;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+    }
+
+    if (tabsEl) {
+      var tabsHtml =
+        '<button type="button" class="bot-info-tab active" role="tab" aria-selected="true" data-info-tab="intro">' +
+          (lang === "vi" ? "✨ Giới thiệu" : "✨ Intro") +
+        '</button>';
+      if (profileText) {
+        tabsHtml +=
+          '<button type="button" class="bot-info-tab" role="tab" aria-selected="false" data-info-tab="profile">' +
+            (lang === "vi" ? "🪪 Profile" : "🪪 Profile") +
+          '</button>';
+      }
+
+      tabsEl.style.display = profileText ? "" : "none";
+      tabsEl.innerHTML = tabsHtml;
+      tabsEl.querySelectorAll(".bot-info-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (window.playClick) window.playClick("soft");
+          renderInfoTab(btn.getAttribute("data-info-tab"));
+        });
+      });
+    }
+    renderInfoTab("intro");
     document.getElementById("botInfoActions").innerHTML =
       '<div class="bot-info-main-actions">' +
       (hasPlot
@@ -8005,8 +8146,8 @@ function toggleFav(id) {
         "<summary>Bots / OpenWorlds based on existing works</summary>" +
         "<div class=\"fold-body\">" +
         "<p>Ave <strong>respects the original creators’ intellectual property</strong>. Ave does <strong>not take paid commissions</strong> for bots or OpenWorlds based on anime, manga, games, films, novels, or any existing published work - someone else’s characters and worlds will not be turned into a paid product.</p>" +
-        "<p>Players can still submit a <strong>Request</strong> for bots based on existing works: Ave will make them <strong>free / non-profit</strong>, with full credit, and without monetization / Shopee.</p>" +
-        "<p>If any bot on this site was inspired by existing media, it is <strong>clearly credited</strong> and is not monetized / not sold via Shopee.</p>" +
+        "<p>Players can still submit a <strong>Request</strong> for bots based on existing works: Ave will make them <strong>free / non-profit</strong>, with full credit, and without monetization.</p>" +
+        "<p>If any bot on this site was inspired by existing media, it is <strong>clearly credited</strong> and is not monetized.</p>" +
         "</div></details>" +
         "<details class=\"policy-fold\">" +
         "<summary>Ideas &amp; Backstory</summary>" +
@@ -8384,7 +8525,7 @@ function toggleFav(id) {
         '<p>Share community bot ideas, small tweaks to older bots, requests based on existing works, or notes to help Ave improve the site &amp; characters. Short forms are fine ☘️</p>' +
         '<ul>' +
         '<li><strong>Request:</strong> light ideas / basic samples / small edits - passion projects, <strong>free</strong>, no Deadline; Ave tries to handle submitted forms and post them publicly for everyone.</li>' +
-        '<li><strong>Bots based on existing works</strong> (anime, manga, games, films, novels…): you can still submit a Request. Ave will make them <strong>free / non-profit</strong> (no charge, no Shopee) out of respect for the original creators - never as a paid commission.</li>' +
+        '<li><strong>Bots based on existing works</strong> (anime, manga, games, films, novels…): you can still submit a Request. Ave will make them <strong>free / non-profit</strong> (no charge, no monetization) out of respect for the original creators - never as a paid commission.</li>' +
         '<li><strong>Feedback:</strong> honest thoughts about the bots, the site, and the overall experience.</li>' +
         '</ul>' +
         '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">' +
