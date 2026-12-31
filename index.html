@@ -1607,25 +1607,25 @@
     .util-check input { accent-color: var(--accent); }
     .utility-topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 120;
-      height: 50px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      height: 58px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
       border-bottom: 1px solid rgba(135, 103, 97, 0.17);
       background: rgba(247, 240, 235, 0.88);
       box-shadow: 0 5px 18px rgba(48, 35, 32, 0.1);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
     .utility-fab {
-      display: flex; align-items: center; padding: 2px;
+      display: flex; align-items: center; padding: 3px;
       border: 1px solid rgba(135, 103, 97, 0.18); border-radius: 999px;
       background: rgba(255, 255, 255, 0.42);
     }
     .utility-fab .util-seg { border: 0; background: transparent; }
-    .utility-fab .util-btn { min-width: 34px; padding: 6px 8px; font-size: 10.5px; }
+    .utility-fab .util-btn { min-width: 42px; padding: 7px 11px; font-size: 12.5px; }
     .utility-fab .util-check {
-      gap: 6px; padding: 5px 8px; border-radius: 999px;
-      color: var(--ink); font-size: 10.5px; cursor: pointer;
+      gap: 7px; padding: 6px 12px; border-radius: 999px;
+      color: var(--ink); font-size: 12.5px; cursor: pointer;
     }
-    .utility-fab .util-check input { width: 13px; height: 13px; margin: 0; cursor: pointer; }
+    .utility-fab .util-check input { width: 15px; height: 15px; margin: 0; cursor: pointer; }
     body.theme-dark .utility-topbar {
       border-color: rgba(221, 207, 196, 0.14);
       background: rgba(33, 32, 34, 0.9);
@@ -1635,12 +1635,12 @@
       border-color: rgba(221, 207, 196, 0.16);
       background: rgba(72, 66, 70, 0.62);
     }
-    .wrap { padding-top: 64px; }
+    .wrap { padding-top: 74px; }
     @media (max-width: 640px) {
-      .utility-topbar { height: 46px; padding-right: max(8px, env(safe-area-inset-right)); padding-left: max(8px, env(safe-area-inset-left)); }
-      .utility-fab .util-check { gap: 5px; padding: 5px 7px; font-size: 10px; }
-      .utility-fab .util-btn { min-width: 32px; padding: 5px 7px; font-size: 10px; }
-      .wrap { padding-top: 60px; }
+      .utility-topbar { height: 54px; padding-right: max(10px, env(safe-area-inset-right)); padding-left: max(10px, env(safe-area-inset-left)); }
+      .utility-fab .util-check { gap: 6px; padding: 6px 10px; font-size: 11.5px; }
+      .utility-fab .util-btn { min-width: 38px; padding: 6px 9px; font-size: 11.5px; }
+      .wrap { padding-top: 68px; }
     }
 
     .comm-block {
@@ -4093,6 +4093,141 @@
       background-color: rgba(173, 76, 91, 0.25) !important;
       border-color: rgba(224, 145, 156, 0.42) !important;
     }
+  
+    /* === Hộp thư thông báo / Updates Inbox === */
+    .utility-right {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .inbox-fab-btn {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 4px;
+      padding: 7px 12px;
+      border: 0; border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 16px; line-height: 1;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .inbox-fab-btn:hover {
+      background: rgba(166, 73, 86, 0.12);
+      transform: translateY(-1px);
+    }
+    .inbox-badge {
+      position: absolute; top: -3px; right: -2px;
+      min-width: 18px; height: 18px; padding: 0 5px;
+      border-radius: 999px;
+      background: #c84b5c;
+      color: #fff;
+      font-size: 10.5px; font-weight: 700; line-height: 18px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(166, 73, 86, 0.45);
+      pointer-events: none;
+    }
+    .inbox-badge[hidden] { display: none !important; }
+    .inbox-modal-overlay {
+      position: fixed; inset: 0; z-index: 950;
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+      background: rgba(34, 22, 24, 0.48);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .inbox-modal-overlay.open { display: flex; }
+    .inbox-modal-card {
+      position: relative;
+      width: 100%; max-width: 440px; max-height: 82dvh;
+      display: flex; flex-direction: column;
+      border-radius: 22px;
+      border: 1px solid rgba(166, 73, 86, 0.22);
+      background: rgba(255, 249, 246, 0.96);
+      color: var(--ink);
+      box-shadow: 0 22px 54px rgba(48, 28, 30, 0.26);
+      overflow: hidden;
+    }
+    body.theme-dark .inbox-modal-card {
+      background: rgba(36, 33, 36, 0.96);
+      border-color: rgba(235, 190, 198, 0.18);
+      color: #f3ece7;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+    }
+    .inbox-modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid rgba(135, 103, 97, 0.16);
+    }
+    .inbox-modal-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 24px; font-style: italic; font-weight: 700;
+      color: var(--accent, #a64956);
+    }
+    body.theme-dark .inbox-modal-head h3 { color: #f0b3bc; }
+    .inbox-close-btn {
+      width: 32px; height: 32px;
+      border: 0; border-radius: 999px;
+      background: rgba(166, 73, 86, 0.1);
+      color: var(--ink);
+      font-size: 16px; line-height: 1;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .inbox-close-btn:hover { background: rgba(166, 73, 86, 0.22); transform: scale(1.05); }
+    body.theme-dark .inbox-close-btn { background: rgba(255, 255, 255, 0.1); color: #f3ece7; }
+    .inbox-modal-body {
+      padding: 14px 18px 18px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .inbox-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(135, 103, 97, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+    }
+    body.theme-dark .inbox-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(235, 190, 198, 0.14);
+    }
+    .inbox-item-top {
+      display: flex; align-items: center; gap: 7px; margin-bottom: 5px;
+    }
+    .inbox-date {
+      font-size: 11px; font-weight: 600;
+      color: var(--muted, #876761);
+      background: rgba(166, 73, 86, 0.09);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    body.theme-dark .inbox-date {
+      color: #d9c5c0;
+      background: rgba(240, 179, 188, 0.14);
+    }
+    .inbox-new-pill {
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em;
+      color: #fff; background: #c84b5c;
+      padding: 2px 7px; border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .inbox-item-title {
+      margin: 0 0 4px;
+      font-size: 14px; font-weight: 700;
+    }
+    .inbox-item-text {
+      margin: 0;
+      font-size: 13px; line-height: 1.55;
+      color: var(--ink);
+      opacity: 0.9;
+    }
+    body.theme-dark .inbox-item-text { color: #e8ded8; }
+    .inbox-empty {
+      text-align: center; padding: 24px 12px;
+      font-size: 13px; color: var(--muted, #876761);
+    }
+    @media (max-width: 640px) {
+      .inbox-fab-btn { padding: 6px 10px; font-size: 15px; }
+      .inbox-modal-card { max-height: 84dvh; border-radius: 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -4248,11 +4383,19 @@
         <button type="button" class="util-btn" data-util-lang="en" id="utilLangEn">EN</button>
       </div>
     </div>
-    <div class="utility-fab" aria-label="Effect controls">
-      <label class="util-check" title="Reduce motion / Giảm hiệu ứng">
-        <input type="checkbox" id="effectToggleToolbar" />
-        <span id="effectToolbarText">Giảm effect</span>
-      </label>
+    <div class="utility-right">
+      <div class="utility-fab" aria-label="Updates inbox">
+        <button type="button" class="inbox-fab-btn" id="inboxFabBtn" aria-label="Hộp thư thông báo" title="Hộp thư / Updates">
+          <span aria-hidden="true">💌</span>
+          <span class="inbox-badge" id="inboxBadge" hidden>0</span>
+        </button>
+      </div>
+      <div class="utility-fab" aria-label="Effect controls">
+        <label class="util-check" title="Reduce motion / Giảm hiệu ứng">
+          <input type="checkbox" id="effectToggleToolbar" />
+          <span id="effectToolbarText">Giảm effect</span>
+        </label>
+      </div>
     </div>
   </div>
 
@@ -4953,9 +5096,10 @@ function resolveTabDestination(rawTab, rawSub) {
   }
 
         var BOT_DATA = [
-    /* Mẹo badge tự động (hiện 14 ngày rồi tự tắt): thêm 1 dòng vào mỗi bot khi đăng/sửa:
-       addedAt: "2026-12-28",   // hiện badge NEW
-       updatedAt: "2026-12-28", // hiện badge UPDATED
+    /* Mẹo gắn nhanh cho từng bot (thêm 1 dòng vào object bot đó):
+       addedAt: "2026-12-28",   // hiện badge NEW (tự tắt sau 14 ngày)
+       updatedAt: "2026-12-28", // hiện badge UPDATED (tự tắt sau 14 ngày)
+       requirePassword: true,   // bật bảng cảnh báo NSFW nặng (kink/taboo) khi bấm Gặp Bot
     */
 
 {
@@ -7219,7 +7363,11 @@ function toggleFav(id) {
     var footerText = document.getElementById("footerText");
     if (footerText) footerText.textContent = t.footer;
     document.getElementById("tabBots").textContent = t.tabBots;
-    document.getElementById("tabCommands").textContent = t.tabCommands;
+    var tabCmdEl = document.getElementById("tabCommands");
+    if (tabCmdEl) {
+      tabCmdEl.textContent = t.tabCommands;
+      tabCmdEl.style.display = (lang === "en") ? "none" : "";
+    }
     document.getElementById("tabCommission").textContent = t.tabCommission;
     var tabFb = document.getElementById("tabFeedback");
     if (tabFb && t.tabFeedback) tabFb.textContent = t.tabFeedback;
@@ -7248,7 +7396,11 @@ function toggleFav(id) {
     renderFilterControls();
     renderFilters();
     render();
-    renderCommands();
+    if (lang === "en" && activePage === "commands") {
+      goToPage("bots");
+    } else {
+      renderCommands();
+    }
     commSubTab = ""; /* đổi ngôn ngữ -> quay về 2 nút chưa chọn */
     renderComm();
     renderFeedback();
@@ -7304,6 +7456,7 @@ function toggleFav(id) {
   function goToPage(pageId, opts) {
     var id = normalizeTabId(pageId) || pageId;
     if (!id) return;
+    if (id === "commands" && lang === "en") id = "bots";
     opts = opts || {};
     var btn = document.querySelector('.page-tab[data-page="' + id + '"]');
     if (!btn) return;
@@ -8491,10 +8644,22 @@ function toggleFav(id) {
         a: "<p>Có nha~ Ave thường đăng tầm <strong>1–2 bot mỗi tuần</strong>, vào <strong>thứ Hai</strong> và <strong>thứ Năm</strong>. Nếu tuần nào bận học hoặc đang trau chuốt thêm thì có thể lệch nhẹ một chút, mong bây bi thông cảm 💕</p>"
       },
       {
+        q: "Ave có dùng AI để viết bot không?",
+        a: "<ul>" +
+           "<li><strong>Hoàn toàn KHÔNG nha~</strong> Từ idea, backstory cho đến từng dòng prompt — kể cả phần 18+ — đều do chính tay Ave cặm cụi ngồi gõ hết đó.</li>" +
+           "<li>AI chỉ là “trợ lý nhỏ” giúp Ave soi lại tính nhất quán, bắt lỗi chính tả/ngữ pháp tiếng Anh với tra thông tin thực tế thôi. Avatar minh họa cũng là do AI vẽ, Ave không nhận bản quyền riêng đâu và luôn ghi rõ nguồn AI ngay trên từng bot ✨</li>" +
+           "<li>Cũng vì tự ôm hết như vậy nên Ave muốn dồn sức chăm chút cho việc viết bot thôi, chưa tính lấn sân sang làm theme, lệnh hay openworld đâu nè.</li>" +
+           "</ul>"
+      },
+      {
+        q: "Sao Ave ra bot đều đặn thế? Có dùng AI không vậy?",
+        a: "<p>Câu này hơi chạm trúng phần nhạy cảm của Ave một xíu nha 🥹 Thật ra Ave thường viết xong bot trước tận <strong>3 tuần đến 1 tháng</strong> rồi hẹn lịch đăng sẵn, nên nhìn mới đều đặn vậy thôi đó.</p>" +
+           "<p>Nếu bây bi nào vẫn còn hơi băn khoăn thì cứ inbox thẳng cho Ave nhé, Ave sẵn sàng gửi bằng chứng thời gian tạo và hoàn thành từng em bot luôn 💕</p>"
+      },
+      {
         q: "Sắp tới Ave tính làm gì nè?",
         a: "<p><strong>→</strong> Làm và test 5 lệnh dùng chung (Văn phong, Anti-OOC, Slow-burn, NSFW, Chuyển sinh) cho mọi người bê về xài cho tiện.</p>" +
-           "<p><strong>→</strong> Tập tành build OpenWorld <strong>tự sáng tạo</strong> (hiện chưa nhận comm OW đâu, chờ cứng tay hơn đã — và vẫn không làm từ tác phẩm có sẵn nha).</p>" +
-           "<p><strong>→</strong> Ngó lại 3–4 bot đầu tay xem em nào cần Remake cho xịn hơn (hoặc đành cho nghỉ hưu nếu cần).</p>"
+           "<p><strong>→</strong> Tập tành build OpenWorld <strong>tự sáng tạo</strong> (hiện chưa nhận comm OW đâu, chờ cứng tay hơn đã — và vẫn không làm từ tác phẩm có sẵn nha).</p>"
       }
     ] : [
       {
@@ -8538,10 +8703,17 @@ function toggleFav(id) {
         a: "<p>Yes~ Ave usually posts around <strong>1–2 bots per week</strong>, on <strong>Mondays</strong> and <strong>Thursdays</strong>. If a week gets busy or a bot needs extra polish, timing might shift a little — thanks for your patience 💕</p>"
       },
       {
-        q: "What's next on Ave's list?",
-        a: "<p><strong>→</strong> Writing and testing 5 shared commands (Writing Style, Anti-OOC, Slow-burn, NSFW, Reincarnation/Isekai).</p>" +
-           "<p><strong>→</strong> Practicing <strong>original</strong> OpenWorlds (OW commissions aren't open yet — waiting until Ave has more mileage, and still no existing-IP ones).</p>" +
-           "<p><strong>→</strong> Checking back on the first 3–4 early bots to either give them a proper Remake or gently retire them.</p>"
+        q: "Does Ave use AI to write bots?",
+        a: "<ul>" +
+           "<li><strong>Absolutely NOT~</strong> Every idea, backstory, and line of prompt — 18+ scenes included — is written completely by hand by Ave.</li>" +
+           "<li>AI is just a tiny helper on the side for checking consistency, English spelling/grammar, and real-world facts. Avatar art is AI-generated too — Ave doesn't claim personal copyright over it, and every bot clearly credits which AI made it ✨</li>" +
+           "<li>That's also why Ave prefers pouring all the love into writing bots instead of juggling themes, commands, or openworlds.</li>" +
+           "</ul>"
+      },
+      {
+        q: "Why does Ave post bots so regularly? Is it AI?",
+        a: "<p>This one hits a tiny sensitive spot for Ave 🥹 Honestly, Ave usually finishes bots <strong>3 weeks to a month ahead of time</strong> and schedules them in advance — that's the whole secret behind the steady schedule!</p>" +
+           "<p>If anyone's still unsure, please feel free to DM Ave directly — Ave is more than happy to share timestamped proof of when a bot was started and finished 💕</p>"
       }
     ];
 
@@ -10068,5 +10240,152 @@ if (document.readyState === 'loading') {
 
 })();
 </script>
+
+<div class="inbox-modal-overlay" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
+  <div class="inbox-modal-card">
+    <div class="inbox-modal-head">
+      <h3 id="inboxModalTitle">💌 Hộp thư thông báo</h3>
+      <button type="button" class="inbox-close-btn" id="inboxCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="inbox-modal-body" id="inboxModalBody"></div>
+  </div>
+</div>
+
+<script>
+(function initAveInbox() {
+  /* ============================================================
+   * HỘP THƯ THÔNG BÁO (lưu trạng thái đã đọc bằng localStorage)
+   * Cách thêm thông báo mới: copy 1 block {...} ở ĐẦU mảng bên dưới,
+   * đổi `id` (PHẢI khác các id cũ để hiện chấm đỏ), `date`, `vi`, `en`.
+   * ============================================================ */
+  var INBOX_DATA = [
+    {
+      id: "2026-12-31-schedule",
+      date: "31/12/2026",
+      vi: {
+        title: "Lịch đăng bot cố định",
+        body: "Ave cố định lịch đăng bot vào <strong>Thứ 2</strong> và <strong>Thứ 5</strong> nha 💕"
+      },
+      en: {
+        title: "Fixed Bot Release Schedule",
+        body: "Ave now posts bots on a fixed schedule: <strong>Mondays</strong> and <strong>Thursdays</strong> 💕"
+      }
+    }
+  ];
+
+  var STORAGE_KEY = "ave_inbox_seen_ids";
+  var btn = document.getElementById("inboxFabBtn");
+  var badge = document.getElementById("inboxBadge");
+  var modal = document.getElementById("inboxModal");
+  var titleEl = document.getElementById("inboxModalTitle");
+  var bodyEl = document.getElementById("inboxModalBody");
+  var closeBtn = document.getElementById("inboxCloseBtn");
+  if (!btn || !badge || !modal || !bodyEl) return;
+
+  function getLang() {
+    return document.documentElement.lang === "en" ? "en" : "vi";
+  }
+
+  function getSeenIds() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveSeenIds(ids) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+    } catch (e) {}
+  }
+
+  function getUnreadIds() {
+    var seen = getSeenIds();
+    return INBOX_DATA.filter(function (item) {
+      return seen.indexOf(item.id) === -1;
+    }).map(function (item) { return item.id; });
+  }
+
+  function updateBadge() {
+    var l = getLang();
+    var unread = getUnreadIds();
+    if (unread.length > 0) {
+      badge.textContent = unread.length > 9 ? "9+" : String(unread.length);
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+    btn.setAttribute("title", l === "en" ? "Updates inbox" : "Hộp thư thông báo");
+    btn.setAttribute("aria-label", l === "en" ? "Updates inbox" : "Hộp thư thông báo");
+    if (titleEl) {
+      titleEl.textContent = l === "en" ? "💌 Updates Inbox" : "💌 Hộp thư thông báo";
+    }
+  }
+
+  function renderList(freshUnreadIds) {
+    var l = getLang();
+    freshUnreadIds = freshUnreadIds || [];
+    if (!INBOX_DATA.length) {
+      bodyEl.innerHTML = '<div class="inbox-empty">' +
+        (l === "en" ? "No announcements yet~" : "Chưa có thông báo nào nè~") + '</div>';
+      return;
+    }
+    bodyEl.innerHTML = INBOX_DATA.map(function (item) {
+      var txt = item[l] || item.vi;
+      var isFresh = freshUnreadIds.indexOf(item.id) !== -1;
+      return (
+        '<div class="inbox-item">' +
+          '<div class="inbox-item-top">' +
+            '<span class="inbox-date">' + item.date + '</span>' +
+            (isFresh ? '<span class="inbox-new-pill">NEW</span>' : '') +
+          '</div>' +
+          '<p class="inbox-item-title">' + txt.title + '</p>' +
+          '<p class="inbox-item-text">' + txt.body + '</p>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  function openInbox() {
+    var freshUnread = getUnreadIds();
+    renderList(freshUnread);
+    modal.classList.add("open");
+    if (freshUnread.length > 0) {
+      var merged = getSeenIds().concat(freshUnread);
+      var unique = merged.filter(function (v, i, a) { return a.indexOf(v) === i; });
+      saveSeenIds(unique);
+      updateBadge();
+    }
+  }
+
+  function closeInbox() {
+    modal.classList.remove("open");
+  }
+
+  btn.addEventListener("click", function () {
+    if (window.playClick) window.playClick("soft");
+    openInbox();
+  });
+  closeBtn.addEventListener("click", closeInbox);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeInbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeInbox();
+  });
+
+  var langObs = new MutationObserver(function () {
+    updateBadge();
+    if (modal.classList.contains("open")) renderList([]);
+  });
+  langObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  updateBadge();
+})();
+</script>
+
 </body>
 </html>
